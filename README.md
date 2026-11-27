@@ -1,20 +1,12 @@
-# Personal portfolio — V2
+# Personal portfolio — V3
 
-Static HTML, CSS and JavaScript. No package manager, backend, paid service, external font or API key required.
-
-## Preview
-Open `index.html` in a browser. The website works without a local server; theme preferences may depend on browser settings when opened from a file.
+Static website. Open index.html to preview.
 
 ## Publish
-1. Extract the ZIP.
-2. Open your existing `wannazreen/wannazreen.github.io` repository.
-3. Upload `index.html`, `style.css`, `script.js`, `README.md`, `.nojekyll` and the `assets` folder to the repository root. Replace the existing matching files, preserve unrelated assets. Do not upload the ZIP or a parent folder.
-4. Commit to the existing publishing branch (`main` if configured). Check Settings > Pages and the Actions deployment status.
-5. Visit https://wannazreen.github.io/ after deployment. The address stays the same when updating these files.
+Upload the extracted contents (not the ZIP or its parent folder) into the existing wannazreen.github.io repository root. Upload index.html, style-v3.css, script-v3.js, README.md, .nojekyll and the complete assets folder. Replace matching files. Old style.css/script.js may remain but are no longer referenced. Commit to main and check GitHub Actions / Pages deployment. The URL stays the same.
+
+## Privacy
+assets/resume.pdf is a public copy of resume V16: personal phone number and referee section removed; professional email retained. Do not upload the original private resume. The supplied portrait is resized only, not retouched.
 
 ## Maintain
-- Edit content in `index.html`, design tokens at the top of `style.css` and interactions in `script.js`.
-- Replace the clearly labelled DBFM conceptual illustration with your own screenshots once available and approved for publication. Do not publish client data, secrets or private systems.
-- Add a public-facing resume with private reference information removed if desired. The current site uses email and LinkedIn instead of a downloadable resume.
-- Update C12 status only once participation/completion is confirmed.
-- The Hugging Face image is local; IBM credentials link to Credly. OCI training is described as a certificate of completion, not an Oracle certification exam.
+Replace assets/resume.pdf to update the public resume, and edit index.html for changes. Update CSS/JS filename or query version for substantial asset changes. Confirm C12 completion before updating its status. Replace conceptual project illustrations with approved screenshots when available.
