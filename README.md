@@ -1,12 +1,10 @@
-# Personal portfolio — V3
+# Portfolio V4 — vertical section tracker and flat assets
 
-Static website. Open index.html to preview.
+All website files in this release belong directly at the repository root. There is no assets folder to upload. This avoids the previous missing-folder issue. No build or paid services needed.
 
-## Publish
-Upload the extracted contents (not the ZIP or its parent folder) into the existing wannazreen.github.io repository root. Upload index.html, style-v3.css, script-v3.js, README.md, .nojekyll and the complete assets folder. Replace matching files. Old style.css/script.js may remain but are no longer referenced. Commit to main and check GitHub Actions / Pages deployment. The URL stays the same.
+1. Extract the ZIP, open index.html to preview.
+2. Open the existing wannazreen/wannazreen.github.io repository. Use Add file > Upload files. Select all nine extracted files (including .nojekyll if visible). Do not upload the ZIP or enclosing directory.
+3. Commit to main, check Actions / Pages deployment, and open the same website address. Older CSS and JS can stay; index.html uses the new filenames.
+4. If a file is missing, compare repository filenames with the ZIP. Check profile-v4.webp, resume.pdf and fundamentals-of-agents.webp are at the root.
 
-## Privacy
-assets/resume.pdf is a public copy of resume V16: personal phone number and referee section removed; professional email retained. Do not upload the original private resume. The supplied portrait is resized only, not retouched.
-
-## Maintain
-Replace assets/resume.pdf to update the public resume, and edit index.html for changes. Update CSS/JS filename or query version for substantial asset changes. Confirm C12 completion before updating its status. Replace conceptual project illustrations with approved screenshots when available.
+The public resume is the privacy-edited copy from V3. Replace resume.pdf with an updated public version when needed. The section tracker uses actual section positions, supports navigation and reverse scrolling, adapts to small screens and follows reduced-motion settings. No changes to existing qualification or project text.
