@@ -1,7 +1,5 @@
-# Portfolio V5 — interactive interests and resume V17
+# Portfolio V6 — fixed standalone release
 
-All nine files belong directly in the existing GitHub Pages repository root. Extract the ZIP, preview index.html, then upload the extracted files (not the ZIP or the folder itself) and commit to main. New CSS and JS filenames avoid older cached files. The existing website URL stays unchanged.
+Extract the ZIP completely. Double-click index.html for local preview. Upload index.html, resume.pdf and .nojekyll directly to the existing GitHub repository root, not the ZIP or folder. Commit to the existing publishing branch. The page includes its own CSS, JavaScript, favicon and all images; no separately uploaded CSS, JS or images are needed. The resume remains a separate PDF so normal browser viewing and downloading work. Existing old files may remain; they are not used.
 
-The four interest cards link to existing projects and credentials. The DBFM description now includes Google Colab benchmarking against three baselines across four synthetic scenarios, as stated in resume V17. No performance numbers are claimed. The downloadable resume is based on V17 with the personal phone number and references removed; the original private resume is unchanged.
-
-Verify GitHub Actions deployment and reload the site. Preserve the flat file structure.
+Check GitHub Actions for the deployment and open the existing portfolio URL. If the previous deployment is cached, try opening /?v=6-fixed. Only publish dashboard screenshots if the data is demo data or authorised for public disclosure.
