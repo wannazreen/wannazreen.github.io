@@ -286,6 +286,26 @@ async function motion() {
     return frames;
   });
   assert.ok(samples[0] < samples[1] && samples[1] < samples[2], JSON.stringify(samples));
+  await page.evaluate(async () => {
+    const pending = [];
+    const startTransition = document.startViewTransition;
+    if (startTransition) {
+      document.startViewTransition = callback => {
+        const transition = startTransition.call(document, callback);
+        pending.push(transition.updateCallbackDone);
+        return transition;
+      };
+    }
+    try {
+      document.querySelector('[data-filter="web"]').click();
+      document.querySelector('[data-filter="all"]').click();
+      await Promise.all(pending);
+    } finally {
+      if (startTransition) document.startViewTransition = startTransition;
+    }
+  });
+  assert.equal(await page.locator('[data-filter][aria-pressed="true"]').getAttribute('data-filter'), 'all');
+  assert.equal(await page.locator('[data-category]:visible').count(), 4);
   await page.getByRole('button', { name: 'IoT', exact: true }).click();
   await page.waitForFunction(() => document.querySelectorAll('[data-category]:not([hidden])').length === 1);
   await page.emulateMedia({ reducedMotion: 'reduce' });

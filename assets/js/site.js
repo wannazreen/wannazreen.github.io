@@ -68,28 +68,54 @@
     const projects = [...document.querySelectorAll('[data-category]')];
     const choices = [...filters.querySelectorAll('[data-filter]')];
     const count = document.querySelector('#project-count');
+    let requestedCategory = 'all';
+    let displayedCategory = 'all';
+    let transitionInProgress = false;
 
-    function setFilter(category) {
+    function matchesFilter(project, category) {
+      return category === 'all' || project.dataset.category.split(' ').includes(category);
+    }
+
+    function applyFilter() {
+      displayedCategory = requestedCategory;
       for (const button of choices) {
-        button.setAttribute('aria-pressed', String(button.dataset.filter === category));
+        button.setAttribute('aria-pressed', String(button.dataset.filter === displayedCategory));
       }
       for (const project of projects) {
-        project.hidden = category !== 'all' && !project.dataset.category.split(' ').includes(category);
+        project.hidden = !matchesFilter(project, displayedCategory);
       }
       const visible = projects.filter(project => !project.hidden).length;
       count.textContent = `${visible} ${visible === 1 ? 'project' : 'projects'} shown`;
     }
 
+    function setFilter(category, animate = false) {
+      requestedCategory = category;
+      if (requestedCategory === displayedCategory) return;
+      if (!animate || !document.startViewTransition || reduceMotion.matches) {
+        applyFilter();
+        return;
+      }
+      if (transitionInProgress) return;
+
+      // Coalesce clicks during a transition and apply the latest requested filter.
+      transitionInProgress = true;
+      const transition = document.startViewTransition(applyFilter);
+      const finish = () => {
+        transitionInProgress = false;
+        setFilter(requestedCategory, true);
+      };
+      transition.finished.then(finish, finish);
+    }
+
     filters.addEventListener('click', event => {
       const button = event.target.closest('[data-filter]');
-      if (!button || button.getAttribute('aria-pressed') === 'true') return;
-      const apply = () => setFilter(button.dataset.filter);
-      if (document.startViewTransition && !reduceMotion.matches) document.startViewTransition(apply);
-      else apply();
+      if (button) setFilter(button.dataset.filter, true);
     });
     function showLinkedProject(hash) {
       const project = document.getElementById(hash.slice(1));
-      if (project?.matches('[data-category][hidden]')) setFilter('all');
+      if (project?.matches('[data-category]') && (project.hidden || !matchesFilter(project, requestedCategory))) {
+        setFilter('all');
+      }
     }
     document.querySelector('.skill-list')?.addEventListener('click', event => {
       const link = event.target.closest('a');
