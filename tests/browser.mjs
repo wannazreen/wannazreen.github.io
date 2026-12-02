@@ -194,7 +194,7 @@ async function interactions() {
   }
   const [download] = await Promise.all([
     page.waitForEvent('download'),
-    page.getByRole('link', { name: 'Download résumé (PDF)' }).click()
+    page.getByRole('link', { name: 'Download resume (PDF)' }).click()
   ]);
   assert.equal(download.suggestedFilename(), 'Wan_Muhammad_Nazreen_Resume.pdf');
 

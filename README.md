@@ -10,7 +10,7 @@ Static GitHub Pages portfolio for an Information Technology undergraduate at Uni
 - `projects/dbfm/index.html` contains the DBFM case study and benchmark data tables. The interactive chart reads from these tables.
 - `assets/css/` contains shared styles and case study styles. `assets/js/` handles theme preferences, navigation, previews and charts.
 - `assets/images/`, `assets/icons/` and `assets/documents/credentials/` hold public images, icons and original credential PDFs.
-- `resume.pdf` is the public résumé at its established URL.
+- `resume.pdf` is the public resume at its established URL.
 - `portfolio-v6/`, `portfolio-v7/` and `portfolio-v8/` preserve old entry URLs as redirects. Git history retains the original releases.
 - `robots.txt`, `sitemap.xml`, `404.html` and `.nojekyll` support the existing GitHub Pages setup.
 
