@@ -11,4 +11,5 @@
   <symbol id="idea" viewBox="0 0 24 24"><path d="M9 18v-2a6 6 0 1 1 6 0v2H9Zm1 3h4M12 1v1m9 8h2M1 10h2"/></symbol>
   <symbol id="prototype" viewBox="0 0 24 24"><path d="m12 3 9 5v8l-9 5-9-5V8l9-5Zm0 9 9-4m-9 4L3 8m9 4v9"/></symbol>
   <symbol id="graduation" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5L2 9Zm4 2v5c3 3 9 3 12 0v-5m4-2v7"/></symbol>
+  <symbol id="external" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6-10 10m0-8H5v13h13v-5"/></symbol>
 </svg>

@@ -32,6 +32,8 @@
   if (nav && menu) {
     function setMenu(open) {
       nav.classList.toggle('is-open', open);
+      nav.inert = narrow.matches && !open;
+      if (open) nav.querySelector('a')?.focus({ preventScroll: true });
       menu.setAttribute('aria-expanded', String(open));
       menu.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
     }
@@ -56,6 +58,7 @@
       }
     });
     narrow.addEventListener('change', () => setMenu(false));
+    setMenu(false);
     menu.hidden = false;
   }
   root.classList.add('js-ready');
@@ -79,7 +82,10 @@
 
     filters.addEventListener('click', event => {
       const button = event.target.closest('[data-filter]');
-      if (button) setFilter(button.dataset.filter);
+      if (!button || button.getAttribute('aria-pressed') === 'true') return;
+      const apply = () => setFilter(button.dataset.filter);
+      if (document.startViewTransition && !reduceMotion.matches) document.startViewTransition(apply);
+      else apply();
     });
     function showLinkedProject(hash) {
       const project = document.getElementById(hash.slice(1));
@@ -100,14 +106,33 @@
 
   if ('IntersectionObserver' in window && !reduceMotion.matches) {
     const observer = new IntersectionObserver(entries => {
+      const orders = new Map();
       for (const entry of entries) {
         if (entry.isIntersecting) {
+          const parent = entry.target.parentElement;
+          const order = orders.get(parent) ?? 0;
+          entry.target.style.setProperty('--order', Math.min(order, 3));
+          orders.set(parent, order + 1);
           entry.target.classList.add('is-visible');
           observer.unobserve(entry.target);
         }
       }
-    }, { threshold: .12 });
-    document.querySelectorAll('.reveal').forEach(element => observer.observe(element));
+    }, { threshold: .02 });
+    const groups = [
+      '.section-heading', '.projects > article', '.coursework li', '.education > h3', '.skill-list > div',
+      '.credential-list li', '.training article', '.award-lead', '.award', '.simple-details',
+      '.contact-panel', '.site-footer', '.workflow li', '.architecture-flow li', '.evidence-card',
+      '.case-stats > div', '.line-length', '.note', '.interpretation-grid > div', '.benchmark-chart'
+    ];
+    document.querySelectorAll(groups.join(',')).forEach(element => observer.observe(element));
+  }
+
+  if ('IntersectionObserver' in window) {
+    const header = document.querySelector('.site-header');
+    const hero = document.querySelector('.hero');
+    if (header && hero) new IntersectionObserver(([entry]) => {
+      header.classList.toggle('is-scrolled', !entry.isIntersecting);
+    }).observe(hero);
   }
 
   const rail = document.querySelector('.section-rail');
@@ -189,7 +214,6 @@
       event.preventDefault();
     });
     preview.addEventListener('close', () => {
-      content.replaceChildren();
       trigger?.focus({ preventScroll: true });
     });
   }

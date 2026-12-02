@@ -137,3 +137,8 @@ tbody tr:last-child { background: var(--accent-soft); }
   th, td { padding-inline: .28rem; }
   thead th, tbody th { font-size: .8rem; }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .benchmark-chart.is-visible .chart-track { animation: grow-track var(--reveal) var(--ease); transform-origin: left; }
+  @keyframes grow-track { from { scale: .85 1; } }
+}

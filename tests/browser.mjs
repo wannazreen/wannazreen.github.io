@@ -18,7 +18,7 @@ const server = await serve(0, baseline);
 const base = `http://127.0.0.1:${server.address().port}`;
 const results = new URL('../test-results/', import.meta.url);
 const casePath = '/projects/dbfm/';
-const widths = [320, 375, 390, 430, 768, 1024, 1440, 1920];
+const widths = [320, 375, 390, 430, 768, 1024, 1440, 1621, 1820, 1920];
 const themes = ['light', 'dark'];
 const errors = new Set();
 let browser;
@@ -101,13 +101,27 @@ async function layouts() {
     const page = await context.newPage();
     await monitor(page);
     for (const width of widths) {
-      await page.setViewportSize({ width, height: 850 });
+      await page.setViewportSize({ width, height: width === 1820 ? 901 : 850 });
       for (const [name, path] of [['home', '/'], ['dbfm', casePath]]) {
         await page.goto(base + path);
         const layout = await page.evaluate(() => {
           return { width: innerWidth, document: document.documentElement.scrollWidth, scheme: getComputedStyle(document.documentElement).colorScheme };
         });
         assert.equal(layout.document, layout.width, `Horizontal overflow: ${name} ${width}px ${colorScheme}`);
+        if (name === 'home') {
+          const bounds = await page.locator('.hero-facts').evaluate(panel => {
+            const style = getComputedStyle(panel);
+            const box = panel.getBoundingClientRect();
+            const hero = panel.closest('.hero').getBoundingClientRect();
+            const rail = document.querySelector('.section-rail').getBoundingClientRect();
+            return {
+              outlined: parseFloat(style.borderBottomWidth) > 0 && parseFloat(style.borderBottomLeftRadius) > 0 && parseFloat(style.borderBottomRightRadius) > 0,
+              gap: hero.bottom - box.bottom,
+              railFits: !rail.width || (rail.left > box.right && rail.right < innerWidth)
+            };
+          });
+          assert.ok(bounds.outlined && bounds.gap >= 16 && bounds.railFits, JSON.stringify({ width, bounds }));
+        }
         assert.ok(layout.scheme.includes(colorScheme));
         assert.equal(await page.locator('h1').count(), 1);
         if ([390, 1440].includes(width)) {
@@ -117,13 +131,20 @@ async function layouts() {
           if (process.env.PORTFOLIO_SCREENSHOTS !== '0') {
             await page.screenshot({ path: fileURLToPath(new URL(`${channel}-${nameWithTheme}.png`, results)), fullPage: true });
           }
+          if (process.env.PORTFOLIO_SCREENSHOTS !== '0') {
+            for (const section of await page.locator('main > section').all()) {
+              const id = await section.getAttribute('id');
+              const file = [channel, nameWithTheme, id].join('-') + '.png';
+              await section.screenshot({ path: fileURLToPath(new URL(file, results)) });
+            }
+          }
           await accessibility(page, nameWithTheme);
         }
       }
     }
     await context.close();
   }
-  console.log('Responsive layout: both pages at 8 widths in both themes');
+  console.log('Responsive layout: both pages at 10 widths in both themes');
 }
 
 async function interactions() {
@@ -246,6 +267,33 @@ async function interactions() {
   console.log('Interaction, keyboard, 404, PDF, benchmark and no-JavaScript tests passed');
 }
 
+async function motion() {
+  const page = await browser.newPage({ reducedMotion: 'no-preference', viewport: { width: 1440, height: 900 } });
+  await monitor(page);
+  await page.goto(base);
+  const award = page.locator('.award').first();
+  await award.evaluate(element => element.scrollIntoView({ behavior: 'instant', block: 'center' }));
+  await page.waitForFunction(() => document.querySelector('.award').getAnimations().length > 0);
+  const samples = await award.evaluate(element => {
+    const animation = element.getAnimations()[0];
+    animation.pause();
+    const { duration, delay } = animation.effect.getTiming();
+    const frames = [0, .45, 1].map(progress => {
+      animation.currentTime = delay + duration * progress;
+      return Number(getComputedStyle(element).opacity);
+    });
+    animation.finish();
+    return frames;
+  });
+  assert.ok(samples[0] < samples[1] && samples[1] < samples[2], JSON.stringify(samples));
+  await page.getByRole('button', { name: 'IoT', exact: true }).click();
+  await page.waitForFunction(() => document.querySelectorAll('[data-category]:not([hidden])').length === 1);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  assert.equal(await award.evaluate(element => getComputedStyle(element).animationName), 'none');
+  await page.close();
+  console.log('Award entrance opacity at start, intermediate and end:', samples);
+}
+
 async function measure() {
   const samples = {};
   for (const path of ['/', casePath, '/__baseline']) {
@@ -305,6 +353,7 @@ try {
   console.log(`Browser: ${channel} ${browser.version()}`);
   await layouts();
   await interactions();
+  await motion();
   assert.deepEqual([...errors], [], 'Unexpected browser console errors or failed requests');
   if (process.env.PORTFOLIO_PERFORMANCE === '1' && options[channel] === chromium) await measure();
   const source = await readFile(new URL('../index.html', import.meta.url));
