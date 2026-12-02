@@ -1,0 +1,211 @@
+(() => {
+  const root = document.documentElement;
+  const theme = window.matchMedia('(prefers-color-scheme: dark)');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const themeButton = document.querySelector('.theme-toggle');
+  const themeColor = document.querySelector('meta[name="theme-color"]');
+
+  function syncTheme() {
+    const dark = root.dataset.theme ? root.dataset.theme === 'dark' : theme.matches;
+    themeButton?.setAttribute('aria-label', `Switch to ${dark ? 'light' : 'dark'} theme`);
+    if (themeColor) themeColor.content = dark ? '#0e201f' : '#f7f9f6';
+    root.classList.toggle('system-dark', dark && !root.dataset.theme);
+  }
+
+  themeButton?.addEventListener('click', () => {
+    const dark = root.dataset.theme ? root.dataset.theme === 'dark' : theme.matches;
+    root.dataset.theme = dark ? 'light' : 'dark';
+    try {
+      localStorage.setItem('portfolio-theme', root.dataset.theme);
+    } catch {
+      // Keep the current page usable when storage is unavailable.
+    }
+    syncTheme();
+  });
+  theme.addEventListener('change', syncTheme);
+  syncTheme();
+  if (themeButton) themeButton.hidden = false;
+
+  const nav = document.querySelector('#navigation');
+  const menu = document.querySelector('.menu-toggle');
+  const narrow = window.matchMedia('(max-width: 760px)');
+  if (nav && menu) {
+    function setMenu(open) {
+      nav.classList.toggle('is-open', open);
+      menu.setAttribute('aria-expanded', String(open));
+      menu.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+    }
+
+    menu.addEventListener('click', () => setMenu(menu.getAttribute('aria-expanded') !== 'true'));
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && nav.classList.contains('is-open') && !event.defaultPrevented) {
+        setMenu(false);
+        menu.focus();
+      }
+    });
+    nav.addEventListener('click', event => {
+      const link = event.target.closest('a');
+      if (!link || !narrow.matches || !nav.classList.contains('is-open')) return;
+      setMenu(false);
+      if (link.getAttribute('href').startsWith('#')) {
+        const target = document.getElementById(link.hash.slice(1));
+        if (target) {
+          target.tabIndex = -1;
+          target.focus({ preventScroll: true });
+        }
+      }
+    });
+    narrow.addEventListener('change', () => setMenu(false));
+    menu.hidden = false;
+  }
+  root.classList.add('js-ready');
+
+  const filters = document.querySelector('.filters');
+  if (filters) {
+    const projects = [...document.querySelectorAll('[data-category]')];
+    const choices = [...filters.querySelectorAll('[data-filter]')];
+    const count = document.querySelector('#project-count');
+
+    function setFilter(category) {
+      for (const button of choices) {
+        button.setAttribute('aria-pressed', String(button.dataset.filter === category));
+      }
+      for (const project of projects) {
+        project.hidden = category !== 'all' && !project.dataset.category.split(' ').includes(category);
+      }
+      const visible = projects.filter(project => !project.hidden).length;
+      count.textContent = `${visible} ${visible === 1 ? 'project' : 'projects'} shown`;
+    }
+
+    filters.addEventListener('click', event => {
+      const button = event.target.closest('[data-filter]');
+      if (button) setFilter(button.dataset.filter);
+    });
+    function showLinkedProject(hash) {
+      const project = document.getElementById(hash.slice(1));
+      if (project?.matches('[data-category][hidden]')) setFilter('all');
+    }
+    document.querySelector('.skill-list')?.addEventListener('click', event => {
+      const link = event.target.closest('a');
+      if (link) showLinkedProject(link.hash);
+    });
+    window.addEventListener('hashchange', () => {
+      const hash = location.hash;
+      const wasHidden = document.getElementById(hash.slice(1))?.hidden;
+      showLinkedProject(hash);
+      if (wasHidden) document.getElementById(hash.slice(1))?.scrollIntoView();
+    });
+    filters.hidden = false;
+  }
+
+  if ('IntersectionObserver' in window && !reduceMotion.matches) {
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      }
+    }, { threshold: .12 });
+    document.querySelectorAll('.reveal').forEach(element => observer.observe(element));
+  }
+
+  const rail = document.querySelector('.section-rail');
+  if (rail) {
+    const dots = [...rail.querySelectorAll('a')];
+    const sections = dots.map(link => document.getElementById(link.hash.slice(1)));
+    const navLinks = [...nav.querySelectorAll('a')];
+    const header = document.querySelector('.site-header');
+    let active = -1;
+    let stops = [];
+    let max = 0;
+    let frame = 0;
+
+    function updateProgress() {
+      frame = 0;
+      const position = Math.max(0, window.scrollY);
+      const lastIndex = stops.length - 1;
+      const current = max > 0 && position >= max - 1
+        ? lastIndex
+        : stops.findLastIndex(stop => position >= stop);
+      if (current !== active) {
+        for (const link of [...dots, ...navLinks]) {
+          if (link.hash === dots[current].hash) link.setAttribute('aria-current', 'location');
+          else link.removeAttribute('aria-current');
+        }
+        active = current;
+      }
+      const nextStop = stops[current + 1] ?? max;
+      const span = nextStop - stops[current];
+      const fraction = span > 0 && current < lastIndex ? (position - stops[current]) / span : 0;
+      rail.style.setProperty('--rail-progress', String((current + fraction) / lastIndex));
+    }
+
+    function measureSections() {
+      const position = window.scrollY;
+      const offset = header.offsetHeight + 24;
+      max = Math.max(0, root.scrollHeight - window.innerHeight);
+      stops = sections.map((section, index) => {
+        if (index === 0) return 0;
+        return Math.min(max, Math.max(0, section.getBoundingClientRect().top + position - offset));
+      });
+      if (!frame) frame = requestAnimationFrame(updateProgress);
+    }
+
+    window.addEventListener('scroll', () => {
+      if (!frame) frame = requestAnimationFrame(updateProgress);
+    }, { passive: true });
+    window.addEventListener('resize', measureSections);
+    const layout = new ResizeObserver(measureSections);
+    layout.observe(header);
+    for (const section of sections) layout.observe(section);
+    rail.hidden = false;
+    measureSections();
+  }
+
+  const preview = document.querySelector('#preview');
+  if (preview?.showModal) {
+    const title = preview.querySelector('#preview-title');
+    const content = preview.querySelector('.preview-content');
+    const original = preview.querySelector('.preview-original');
+    let trigger;
+
+    document.addEventListener('click', event => {
+      const link = event.target.closest('a[data-preview]');
+      if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const image = new Image();
+      image.alt = link.dataset.alt;
+      image.addEventListener('error', () => {
+        if (content.contains(image)) content.textContent = 'The preview is unavailable. Use the original file link.';
+      });
+      image.src = link.href;
+      trigger = link;
+      title.textContent = link.dataset.preview;
+      original.href = link.href;
+      original.target = '_blank';
+      original.rel = 'noopener';
+      content.replaceChildren(image);
+      preview.showModal();
+      event.preventDefault();
+    });
+    preview.addEventListener('close', () => {
+      content.replaceChildren();
+      trigger?.focus({ preventScroll: true });
+    });
+  }
+
+  // V7 and V8 linked to the case study sections from the homepage.
+  if (document.getElementById('dbfm')) {
+    const oldAnchors = {
+      '#dbfm-demo': '#scheduling',
+      '#demo-title': '#scheduling',
+      '#showcase-title': '#showcase-title',
+      '#verification-title': '#testing',
+      '#dbfm-showcase': '#showcase-title',
+      '#dbfm-verification': '#testing',
+      '#dbfm-benchmarks': '#benchmarks'
+    };
+    const destination = oldAnchors[location.hash];
+    if (destination) location.replace(`projects/dbfm/${destination}`);
+  }
+})();
