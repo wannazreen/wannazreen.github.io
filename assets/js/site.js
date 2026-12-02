@@ -38,7 +38,10 @@
       menu.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
     }
 
-    menu.addEventListener('click', () => setMenu(menu.getAttribute('aria-expanded') !== 'true'));
+    menu.addEventListener('click', () => {
+      nav.classList.add('can-transition');
+      setMenu(menu.getAttribute('aria-expanded') !== 'true');
+    });
     document.addEventListener('keydown', event => {
       if (event.key === 'Escape' && nav.classList.contains('is-open') && !event.defaultPrevented) {
         setMenu(false);
@@ -57,7 +60,10 @@
         }
       }
     });
-    narrow.addEventListener('change', () => setMenu(false));
+    narrow.addEventListener('change', () => {
+      nav.classList.remove('can-transition');
+      setMenu(false);
+    });
     setMenu(false);
     menu.hidden = false;
   }
@@ -99,8 +105,10 @@
 
       // Coalesce clicks during a transition and apply the latest requested filter.
       transitionInProgress = true;
+      root.dataset.filterTransition = '';
       const transition = document.startViewTransition(applyFilter);
       const finish = () => {
+        delete root.dataset.filterTransition;
         transitionInProgress = false;
         setFilter(requestedCategory, true);
       };
@@ -143,12 +151,14 @@
           observer.unobserve(entry.target);
         }
       }
-    }, { threshold: .02 });
+    }, { threshold: .04 });
     const groups = [
-      '.section-heading', '.projects > article', '.coursework li', '.education > h3', '.skill-list > div',
+      '.portrait', '.section-heading', '.projects > article', '.flagship-visual',
+      '.education > :is(h3, p)', '.coursework li', '.skills > h3', '.skill-list > div',
       '.credential-list li', '.training article', '.award-lead', '.award', '.simple-details',
       '.contact-panel', '.site-footer', '.workflow li', '.architecture-flow li', '.evidence-card',
-      '.case-stats > div', '.line-length', '.note', '.interpretation-grid > div', '.benchmark-chart'
+      '.case-stats > div', '.flow-title', '.line-length', '.table-scroll:has(.demo-results)',
+      '.note', '.interpretation-grid > div', '.benchmark-chart'
     ];
     document.querySelectorAll(groups.join(',')).forEach(element => observer.observe(element));
   }

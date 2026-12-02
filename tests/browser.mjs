@@ -280,12 +280,19 @@ async function motion() {
     const { duration, delay } = animation.effect.getTiming();
     const frames = [0, .45, 1].map(progress => {
       animation.currentTime = delay + duration * progress;
-      return Number(getComputedStyle(element).opacity);
+      const style = getComputedStyle(element);
+      return {
+        opacity: Number(style.opacity),
+        y: style.transform === 'none' ? 0 : new DOMMatrixReadOnly(style.transform).m42,
+      };
     });
     animation.finish();
     return frames;
   });
-  assert.ok(samples[0] < samples[1] && samples[1] < samples[2], JSON.stringify(samples));
+  const [entry, middle, resting] = samples;
+  assert.ok(entry.opacity > 0 && entry.opacity < middle.opacity && middle.opacity < resting.opacity, JSON.stringify(samples));
+  assert.ok(entry.y >= 20 && entry.y <= 40 && middle.y < entry.y);
+  assert.deepEqual(resting, { opacity: 1, y: 0 });
   await page.evaluate(async () => {
     const pending = [];
     const startTransition = document.startViewTransition;
@@ -308,10 +315,19 @@ async function motion() {
   assert.equal(await page.locator('[data-category]:visible').count(), 4);
   await page.getByRole('button', { name: 'IoT', exact: true }).click();
   await page.waitForFunction(() => document.querySelectorAll('[data-category]:not([hidden])').length === 1);
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(base);
+  const menu = page.getByRole('button', { name: 'Open navigation' });
+  await menu.press('Enter');
+  assert.equal(await page.locator(':focus').getAttribute('href'), '#projects');
+  await page.keyboard.press('Escape');
+  assert.ok(await menu.evaluate(element => document.activeElement === element));
+
   await page.emulateMedia({ reducedMotion: 'reduce' });
   assert.equal(await award.evaluate(element => getComputedStyle(element).animationName), 'none');
   await page.close();
-  console.log('Award entrance opacity at start, intermediate and end:', samples);
+  console.log('Award entrance opacity and position at start, intermediate and end:', samples);
 }
 
 async function measure() {
