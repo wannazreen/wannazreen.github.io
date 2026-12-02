@@ -1,8 +1,8 @@
-# Wan Muhammad Nazreen · Portfolio V9
+# Wan Muhammad Nazreen · Portfolio 
 
 [Public portfolio](https://wannazreen.github.io/) · [DBFM technical case study](https://wannazreen.github.io/projects/dbfm/)
 
-Static GitHub Pages portfolio for an Information Technology undergraduate at Universiti Malaysia Kelantan. V9 features a recruiter-focused homepage, four academic projects and a dedicated DBFM case study with application screenshots, architecture, synthetic benchmarks and recorded test evidence.
+Static GitHub Pages portfolio for an Information Technology undergraduate at Universiti Malaysia Kelantan, features a recruiter-focused homepage, four academic projects and a dedicated DBFM case study with application screenshots, architecture, synthetic benchmarks and recorded test evidence.
 
 ## Structure
 
