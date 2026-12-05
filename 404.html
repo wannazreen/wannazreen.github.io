@@ -7,18 +7,18 @@
   <title data-i18n="page-not-found-wan-muhammad-nazreen">Page not found | Wan Muhammad Nazreen</title>
   <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
   <script src="/assets/js/theme.js"></script>
-  <link rel="stylesheet" href="/assets/css/site.css">
-  <script src="/assets/js/i18n.js" defer></script>
+  <link rel="stylesheet" href="/assets/css/site.css?v=9.1">
+  <script src="/assets/js/i18n.js?v=9.1" defer></script>
 </head>
 <body>
   <main class="section shell">
     <div class="error-controls">
-      <div class="language-switch" role="group" aria-label="Language" data-i18n-aria-label="language-control" hidden>
-        <button type="button" data-language="en" lang="en" aria-label="EN, English" aria-pressed="true">EN</button>
-        <button type="button" data-language="ms-MY" lang="ms-MY" aria-label="BM, Bahasa Melayu" aria-pressed="false">BM</button>
-      </div>
+      <button type="button" class="icon-button language-toggle" aria-label="EN, switch to Bahasa Melayu" data-i18n-aria-label="switch-language" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><ellipse cx="12" cy="12" rx="4" ry="9"></ellipse><path d="M3 12h18"></path></svg>
+        <span data-i18n="language-code">EN</span>
+      </button>
     </div>
-    <div class="contact-panel">
+    <div class="contact-panel error-panel">
       <div><p class="eyebrow" data-i18n="page-not-found">Page not found</p><h1 data-i18n="that-page-has-moved-or-is-unavailable">That page has moved or is unavailable.</h1></div>
       <div class="actions">
         <a class="button button-primary" href="/" data-i18n="portfolio-home">Portfolio home</a>

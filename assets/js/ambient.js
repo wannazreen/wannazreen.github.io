@@ -1,9 +1,7 @@
 (() => {
-  const text = window.portfolioI18n?.text ?? ((key, english) => english);
   const root = document.documentElement;
   const ambient = document.querySelector('.ambient');
   const spotlight = ambient.querySelector('.ambient-spotlight');
-  const toggle = document.querySelector('.ambient-toggle');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
   const surfaces = [
@@ -12,20 +10,12 @@
     '.contact-panel', '.workflow li', '.architecture-flow li', '.evidence-card',
     '.case-stats > div', '.benchmark-chart'
   ].join(', ');
-  const storageKey = 'portfolio-ambient-paused';
-  let paused = false;
   let frame = 0;
   let card;
   let cardBounds;
   let position;
   let target;
   let lastFrame;
-
-  try {
-    paused = localStorage.getItem(storageKey) === 'true';
-  } catch {
-    // The control still works on the current page.
-  }
 
   function resetCard() {
     if (!card) return;
@@ -42,14 +32,8 @@
   }
 
   function syncMotion() {
-    const running = !paused && !reduced.matches && !document.hidden;
+    const running = !reduced.matches && !document.hidden;
     root.dataset.ambientMotion = running ? 'running' : 'paused';
-    const label = paused ? text('ambient-resume', 'Resume ambient motion') : text('ambient-pause', 'Pause ambient motion');
-    toggle.title = label;
-    toggle.setAttribute('aria-label', label);
-    const caption = toggle.querySelector('span');
-    if (caption) caption.textContent = label;
-    toggle.hidden = reduced.matches;
     if (!running || !finePointer.matches) stopTracking();
   }
 
@@ -106,16 +90,6 @@
   window.addEventListener('blur', stopTracking);
   reduced.addEventListener('change', syncMotion);
   finePointer.addEventListener('change', syncMotion);
-  document.addEventListener('portfolio:languagechange', syncMotion);
-  toggle.addEventListener('click', () => {
-    paused = !paused;
-    try {
-      localStorage.setItem(storageKey, String(paused));
-    } catch {
-      // The current choice remains in effect until navigation.
-    }
-    syncMotion();
-  });
   syncMotion();
   window.addEventListener('load', () => {
     // Give the hero's first paint precedence over the looping layers.

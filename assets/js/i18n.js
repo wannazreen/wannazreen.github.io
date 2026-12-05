@@ -1,9 +1,10 @@
 (() => {
   const root = document.documentElement;
   const key = 'portfolio-language';
-  const dictionaryUrl = new URL('../i18n/ms-MY.json', document.currentScript.src);
-  const switcher = document.querySelector('.language-switch');
-  const buttons = [...(switcher?.querySelectorAll('button[data-language]') ?? [])];
+  const scriptUrl = new URL(document.currentScript.src);
+  const dictionaryUrl = new URL('../i18n/ms-MY.json', scriptUrl);
+  dictionaryUrl.search = scriptUrl.search;
+  const toggle = document.querySelector('.language-toggle');
   const status = document.querySelector('#language-status');
   const attributes = ['text', 'content', 'aria-label', 'alt', 'title', 'data-preview', 'data-alt', 'data-enlarge-label'];
   const markers = attributes.map(attribute => attribute === 'text' ? 'data-i18n' : `data-i18n-${attribute}`);
@@ -62,9 +63,6 @@
       if (attribute === 'text') element.textContent = value;
       else element.setAttribute(attribute, value);
     }
-    for (const button of buttons) {
-      button.setAttribute('aria-pressed', String(button.dataset.language === language));
-    }
     document.dispatchEvent(new Event('portfolio:languagechange'));
     if (anchor?.isConnected) {
       window.scrollBy({ top: anchor.getBoundingClientRect().top - top, behavior: 'instant' });
@@ -93,15 +91,13 @@
   }
 
   window.portfolioI18n = { text };
-  for (const button of buttons) {
-    button.addEventListener('click', () => choose(button.dataset.language, true));
-    if (button.dataset.language === 'ms-MY') {
-      const prefetch = () => loadMalay().catch(() => {});
-      button.addEventListener('pointerenter', prefetch, { once: true });
-      button.addEventListener('focus', prefetch, { once: true });
-    }
+  if (toggle) {
+    const prefetch = () => loadMalay().catch(() => {});
+    toggle.addEventListener('pointerenter', prefetch, { once: true });
+    toggle.addEventListener('focus', prefetch, { once: true });
+    toggle.addEventListener('click', () => choose(current === 'en' ? 'ms-MY' : 'en', true));
+    toggle.hidden = false;
   }
-  if (switcher) switcher.hidden = false;
   choose(savedLanguage());
   window.addEventListener('pageshow', event => {
     if (event.persisted) choose(savedLanguage());

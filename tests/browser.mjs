@@ -95,6 +95,33 @@ async function accessibility(page, name) {
   console.log(`axe: ${name}, ${audit.passes.length} passed rules, ${audit.incomplete.map(rule => rule.id).join(', ') || 'none'} flagged for manual review`);
 }
 
+async function bilingualLayout(page, home) {
+  const checks = await page.evaluate(isHome => {
+    const language = document.querySelector('.language-toggle');
+    const theme = document.querySelector('.theme-toggle');
+    const style = getComputedStyle(language);
+    const themeStyle = getComputedStyle(theme);
+    const controlsMatch = ['blockSize', 'backgroundColor', 'borderStyle', 'borderRadius', 'borderWidth']
+      .every(property => style[property] === themeStyle[property]);
+    const count = document.querySelectorAll('.language-toggle').length;
+    const footerButtons = document.querySelectorAll('.site-footer button').length;
+    if (!isHome) return { controlsMatch, count, footerButtons, availabilityFits: true };
+
+    const label = document.querySelector('.availability');
+    const heading = document.querySelector('.hero h1');
+    const dot = getComputedStyle(label, '::before');
+    const range = document.createRange();
+    range.selectNodeContents(label);
+    const text = range.getBoundingClientRect();
+    const box = label.getBoundingClientRect();
+    const availabilityFits = dot.content === '""' && getComputedStyle(label, '::after').content === 'none'
+      && label.children.length === 0 && text.left > box.left + parseFloat(dot.width)
+      && text.right <= box.right + 1 && heading.getBoundingClientRect().top - text.bottom >= 10;
+    return { controlsMatch, count, footerButtons, availabilityFits };
+  }, home);
+  assert.deepEqual(checks, { controlsMatch: true, count: 1, footerButtons: 0, availabilityFits: true });
+}
+
 async function layouts() {
   for (const colorScheme of themes) {
     const context = await browser.newContext({ colorScheme, reducedMotion: 'reduce' });
@@ -124,6 +151,7 @@ async function layouts() {
         }
         assert.ok(layout.scheme.includes(colorScheme));
         assert.equal(await page.locator('h1').count(), 1);
+        await bilingualLayout(page, name === 'home');
         if ([390, 1440].includes(width)) {
           await visibleImages(page);
           await page.evaluate(() => scrollTo(0, 0));
@@ -335,21 +363,27 @@ async function ambientMotion() {
   await monitor(page);
   const grid = page.locator('.ambient');
   const gridState = () => grid.evaluate(element => getComputedStyle(element, '::before').animationPlayState);
-  await page.goto(base);
-  await page.locator('html[data-ambient-ready]').waitFor();
-  assert.equal(await gridState(), 'running');
-  await page.getByRole('button', { name: 'Pause ambient motion' }).press('Enter');
-  assert.equal(await gridState(), 'paused');
-  await page.goto(base + casePath);
-  await page.locator('html[data-ambient-ready]').waitFor();
-  assert.equal(await gridState(), 'paused');
-  await page.getByRole('button', { name: 'Resume ambient motion' }).press('Enter');
-  assert.equal(await gridState(), 'running');
+  await page.addInitScript(() => localStorage.setItem('portfolio-ambient-paused', 'true'));
+  for (const path of ['/', casePath]) {
+    await page.goto(base + path);
+    await page.locator('html[data-ambient-ready]').waitFor();
+    assert.equal(await grid.evaluate(element => getComputedStyle(element, '::before').animationName), 'drift-grid');
+    assert.equal(await gridState(), 'running');
+    assert.equal(await page.locator('.ambient-toggle').count(), 0);
+    if (path === '/') {
+      const dotAnimation = await page.locator('.availability').evaluate(element => {
+        const style = getComputedStyle(element, '::before');
+        return [style.animationName, style.animationIterationCount];
+      });
+      assert.deepEqual(dotAnimation, ['pulse-availability', '1']);
+      await page.locator('.portrait').hover();
+      await page.locator('.portrait.is-lit').waitFor();
+    }
+  }
   await page.emulateMedia({ reducedMotion: 'reduce' });
   assert.equal(await grid.evaluate(element => getComputedStyle(element, '::before').animationName), 'none');
-  assert.equal(await page.locator('.ambient-toggle').isVisible(), false);
   await page.close();
-  console.log('Ambient motion pauses, persists between pages, and respects reduced motion');
+  console.log('Ambient motion ignores obsolete preferences and respects reduced motion');
 }
 
 async function languages() {
@@ -361,9 +395,13 @@ async function languages() {
     await monitor(page);
     await page.goto(base);
     assert.equal(await page.locator('html').getAttribute('lang'), 'en');
-    await page.getByRole('button', { name: 'Bahasa Melayu' }).press('Enter');
+    const toggle = page.locator('button.language-toggle');
+    assert.equal(await toggle.innerText(), 'EN');
+    await page.getByRole('button', { name: 'EN, switch to Bahasa Melayu' }).press('Enter');
     await page.locator('html[lang="ms-MY"]').waitFor();
-    assert.equal(await page.getByRole('button', { name: 'Bahasa Melayu' }).getAttribute('aria-pressed'), 'true');
+    assert.equal(await toggle.innerText(), 'BM');
+    assert.equal(await toggle.getAttribute('aria-label'), 'BM, tukar ke bahasa Inggeris');
+    assert.ok(await toggle.evaluate(button => document.activeElement === button));
     assert.match(await page.title(), /Pelajar Teknologi Maklumat/);
     assert.match(await page.locator('meta[name="description"]').getAttribute('content'), /latihan industri/);
     assert.equal(await page.getByRole('link', { name: 'Lihat Resume (Bahasa Inggeris)' }).getAttribute('href'), 'resume.pdf');
@@ -392,6 +430,7 @@ async function languages() {
         await page.setViewportSize({ width, height: 844 });
         const overflow = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth);
         assert.equal(overflow, false, `BM overflow at ${width}px on ${path}`);
+        await bilingualLayout(page, path === '/');
       }
       await accessibility(page, `BM ${colorScheme} ${path}`);
     }
@@ -406,7 +445,9 @@ async function languages() {
     assert.equal(missing.status(), 404);
     await page.locator('html[lang="ms-MY"]').waitFor();
     assert.match(await page.title(), /Halaman tidak ditemui/);
-    await page.getByRole('button', { name: 'English' }).press('Enter');
+    assert.equal(await toggle.innerText(), 'BM');
+    await page.getByRole('button', { name: 'BM, tukar ke bahasa Inggeris' }).press('Space');
+    assert.equal(await toggle.innerText(), 'EN');
     assert.match(await page.title(), /Page not found/);
     await page.getByRole('link', { name: 'Portfolio home' }).click();
     assert.equal(await page.locator('html').getAttribute('lang'), 'en');
