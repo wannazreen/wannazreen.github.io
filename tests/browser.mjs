@@ -400,7 +400,7 @@ async function languages() {
     await page.getByRole('button', { name: 'EN, switch to Bahasa Melayu' }).press('Enter');
     await page.locator('html[lang="ms-MY"]').waitFor();
     assert.equal(await toggle.innerText(), 'BM');
-    assert.equal(await toggle.getAttribute('aria-label'), 'BM, tukar ke bahasa Inggeris');
+    assert.equal(await toggle.getAttribute('aria-label'), 'BM, tukar bahasa kepada bahasa Inggeris (EN)');
     assert.ok(await toggle.evaluate(button => document.activeElement === button));
     assert.match(await page.title(), /Pelajar Teknologi Maklumat/);
     assert.match(await page.locator('meta[name="description"]').getAttribute('content'), /latihan industri/);
@@ -446,7 +446,7 @@ async function languages() {
     await page.locator('html[lang="ms-MY"]').waitFor();
     assert.match(await page.title(), /Halaman tidak ditemui/);
     assert.equal(await toggle.innerText(), 'BM');
-    await page.getByRole('button', { name: 'BM, tukar ke bahasa Inggeris' }).press('Space');
+    await page.getByRole('button', { name: 'BM, tukar bahasa kepada bahasa Inggeris (EN)' }).press('Space');
     assert.equal(await toggle.innerText(), 'EN');
     assert.match(await page.title(), /Page not found/);
     await page.getByRole('link', { name: 'Portfolio home' }).click();
