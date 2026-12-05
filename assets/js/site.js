@@ -1,4 +1,5 @@
 (() => {
+  const text = window.portfolioI18n?.text ?? ((key, english) => english);
   const root = document.documentElement;
   const theme = window.matchMedia('(prefers-color-scheme: dark)');
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -7,7 +8,8 @@
 
   function syncTheme() {
     const dark = root.dataset.theme ? root.dataset.theme === 'dark' : theme.matches;
-    themeButton?.setAttribute('aria-label', `Switch to ${dark ? 'light' : 'dark'} theme`);
+    themeButton?.setAttribute('aria-label', dark
+      ? text('theme-light', 'Switch to light theme') : text('theme-dark', 'Switch to dark theme'));
     if (themeColor) themeColor.content = dark ? '#0e201f' : '#f7f9f6';
     root.classList.toggle('system-dark', dark && !root.dataset.theme);
   }
@@ -23,19 +25,25 @@
     syncTheme();
   });
   theme.addEventListener('change', syncTheme);
+  document.addEventListener('portfolio:languagechange', syncTheme);
   syncTheme();
   if (themeButton) themeButton.hidden = false;
 
   const nav = document.querySelector('#navigation');
   const menu = document.querySelector('.menu-toggle');
-  const narrow = window.matchMedia('(max-width: 760px)');
+  const narrow = window.matchMedia('(max-width: 840px)');
   if (nav && menu) {
+    function syncMenuLabel() {
+      const open = menu.getAttribute('aria-expanded') === 'true';
+      menu.setAttribute('aria-label', open ? text('menu-close', 'Close navigation') : text('menu-open', 'Open navigation'));
+    }
+
     function setMenu(open) {
       nav.classList.toggle('is-open', open);
       nav.inert = narrow.matches && !open;
       if (open) nav.querySelector('a')?.focus({ preventScroll: true });
       menu.setAttribute('aria-expanded', String(open));
-      menu.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+      syncMenuLabel();
     }
 
     menu.addEventListener('click', () => {
@@ -64,6 +72,7 @@
       nav.classList.remove('can-transition');
       setMenu(false);
     });
+    document.addEventListener('portfolio:languagechange', syncMenuLabel);
     setMenu(false);
     menu.hidden = false;
   }
@@ -82,6 +91,12 @@
       return category === 'all' || project.dataset.category.split(' ').includes(category);
     }
 
+    function announceProjects() {
+      const visible = projects.filter(project => !project.hidden).length;
+      count.textContent = text('projects-shown', `${visible} ${visible === 1 ? 'project' : 'projects'} shown`)
+        .replace('{count}', visible);
+    }
+
     function applyFilter() {
       displayedCategory = requestedCategory;
       for (const button of choices) {
@@ -90,8 +105,7 @@
       for (const project of projects) {
         project.hidden = !matchesFilter(project, displayedCategory);
       }
-      const visible = projects.filter(project => !project.hidden).length;
-      count.textContent = `${visible} ${visible === 1 ? 'project' : 'projects'} shown`;
+      announceProjects();
     }
 
     function setFilter(category, animate = false) {
@@ -119,6 +133,7 @@
       const button = event.target.closest('[data-filter]');
       if (button) setFilter(button.dataset.filter, true);
     });
+    document.addEventListener('portfolio:languagechange', announceProjects);
     function showLinkedProject(hash) {
       const project = document.getElementById(hash.slice(1));
       if (project?.matches('[data-category]') && (project.hidden || !matchesFilter(project, requestedCategory))) {
@@ -231,13 +246,22 @@
     const original = preview.querySelector('.preview-original');
     let trigger;
 
+    const unavailable = () => text('preview-unavailable', 'The preview is unavailable. Use the original file link.');
+    document.addEventListener('portfolio:languagechange', () => {
+      if (!preview.open || !trigger) return;
+      title.textContent = trigger.dataset.preview;
+      const image = content.querySelector('img');
+      if (image) image.alt = trigger.dataset.alt;
+      else content.textContent = unavailable();
+    });
+
     document.addEventListener('click', event => {
       const link = event.target.closest('a[data-preview]');
       if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       const image = new Image();
       image.alt = link.dataset.alt;
       image.addEventListener('error', () => {
-        if (content.contains(image)) content.textContent = 'The preview is unavailable. Use the original file link.';
+        if (content.contains(image)) content.textContent = unavailable();
       });
       image.src = link.href;
       trigger = link;

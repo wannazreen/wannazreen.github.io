@@ -1,4 +1,5 @@
 (() => {
+  const text = window.portfolioI18n?.text ?? ((key, english) => english);
   const root = document.documentElement;
   const ambient = document.querySelector('.ambient');
   const spotlight = ambient.querySelector('.ambient-spotlight');
@@ -43,9 +44,11 @@
   function syncMotion() {
     const running = !paused && !reduced.matches && !document.hidden;
     root.dataset.ambientMotion = running ? 'running' : 'paused';
-    const label = paused ? 'Resume ambient motion' : 'Pause ambient motion';
+    const label = paused ? text('ambient-resume', 'Resume ambient motion') : text('ambient-pause', 'Pause ambient motion');
     toggle.title = label;
     toggle.setAttribute('aria-label', label);
+    const caption = toggle.querySelector('span');
+    if (caption) caption.textContent = label;
     toggle.hidden = reduced.matches;
     if (!running || !finePointer.matches) stopTracking();
   }
@@ -103,6 +106,7 @@
   window.addEventListener('blur', stopTracking);
   reduced.addEventListener('change', syncMotion);
   finePointer.addEventListener('change', syncMotion);
+  document.addEventListener('portfolio:languagechange', syncMotion);
   toggle.addEventListener('click', () => {
     paused = !paused;
     try {

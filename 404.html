@@ -4,20 +4,28 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
-  <title>Page not found | Wan Muhammad Nazreen</title>
+  <title data-i18n="page-not-found-wan-muhammad-nazreen">Page not found | Wan Muhammad Nazreen</title>
   <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
   <script src="/assets/js/theme.js"></script>
   <link rel="stylesheet" href="/assets/css/site.css">
+  <script src="/assets/js/i18n.js" defer></script>
 </head>
 <body>
   <main class="section shell">
+    <div class="error-controls">
+      <div class="language-switch" role="group" aria-label="Language" data-i18n-aria-label="language-control" hidden>
+        <button type="button" data-language="en" lang="en" aria-label="EN, English" aria-pressed="true">EN</button>
+        <button type="button" data-language="ms-MY" lang="ms-MY" aria-label="BM, Bahasa Melayu" aria-pressed="false">BM</button>
+      </div>
+    </div>
     <div class="contact-panel">
-      <div><p class="eyebrow">Page not found</p><h1>That page has moved or is unavailable.</h1></div>
+      <div><p class="eyebrow" data-i18n="page-not-found">Page not found</p><h1 data-i18n="that-page-has-moved-or-is-unavailable">That page has moved or is unavailable.</h1></div>
       <div class="actions">
-        <a class="button button-primary" href="/">Portfolio home</a>
-        <a class="button button-outline" href="/projects/dbfm/">DBFM case study</a>
+        <a class="button button-primary" href="/" data-i18n="portfolio-home">Portfolio home</a>
+        <a class="button button-outline" href="/projects/dbfm/" data-i18n="dbfm-case-study">DBFM case study</a>
       </div>
     </div>
   </main>
+  <span id="language-status" class="language-status" lang="ms-MY" role="status"></span>
 </body>
 </html>

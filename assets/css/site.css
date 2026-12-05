@@ -138,6 +138,52 @@ svg { display: block; width: 1.25rem; height: 1.25rem; flex: none; fill: none; s
 .main-nav a:is([aria-current], :hover, :focus-visible)::after { transform: none; opacity: 1; }
 .header-controls { display: flex; gap: .5rem; }
 .header-controls:empty { display: none; }
+.language-switch {
+  position: relative;
+  isolation: isolate;
+  display: inline-grid;
+  grid-template-columns: repeat(2, minmax(2.25rem, 1fr));
+  align-self: center;
+  flex: none;
+  min-height: 2.75rem;
+  padding: .15rem;
+  border: 1px solid var(--line);
+  border-radius: .72rem;
+  background: var(--surface);
+}
+.language-switch::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: .15rem auto .15rem .15rem;
+  width: calc(50% - .15rem);
+  border-radius: .49rem;
+  background: var(--accent-soft);
+  transition: transform var(--fast) var(--ease);
+}
+html[lang="ms-MY"] .language-switch::before { transform: translateX(100%); }
+.language-switch button {
+  padding: .2rem;
+  border: 0;
+  border-radius: .49rem;
+  background: transparent;
+  color: var(--muted);
+  font-size: .79rem;
+  font-weight: 760;
+}
+.language-switch button:is(:hover, [aria-pressed="true"]) { color: var(--accent); }
+.language-switch button:focus-visible { outline-offset: -1px; }
+.language-status { position: fixed; z-index: 7; inset: auto 1rem 1rem; pointer-events: none; }
+.language-status:not(:empty) {
+  width: fit-content;
+  margin-inline-start: auto;
+  padding: .55rem .85rem;
+  border: 1px solid var(--line);
+  border-radius: .55rem;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+.error-controls { display: flex; justify-content: flex-end; margin-bottom: 1rem; }
 .icon-button {
   display: grid;
   place-items: center;
@@ -267,8 +313,8 @@ svg { display: block; width: 1.25rem; height: 1.25rem; flex: none; fill: none; s
 }
 .hero h1 span { color: var(--mint); }
 .availability { display: inline-flex; align-items: center; gap: .6rem; color: var(--mint); font-size: .88rem; font-weight: 690; }
-.availability span { position: relative; width: .42rem; height: .42rem; border-radius: 50%; background: currentColor; box-shadow: 0 0 0 .25rem #a8edce26; }
-.availability span::after { content: ""; position: absolute; inset: -.22rem; border: 1px solid currentColor; border-radius: 50%; opacity: 0; }
+.availability-dot { position: relative; flex: none; width: .42rem; height: .42rem; border-radius: 50%; background: currentColor; box-shadow: 0 0 0 .25rem #a8edce26; }
+.availability-dot::after { content: ""; position: absolute; inset: -.22rem; border: 1px solid currentColor; border-radius: 50%; opacity: 0; }
 .hero-role { font-size: clamp(1.12rem, 2vw, 1.5rem); line-height: 1.35; font-weight: 660; color: var(--ink); max-width: 37rem; }
 .hero-intro { margin-top: .9rem; max-width: 60ch; }
 .actions { display: flex; align-items: center; flex-wrap: wrap; gap: .65rem; margin-top: 1.6rem; }
@@ -468,6 +514,19 @@ svg { display: block; width: 1.25rem; height: 1.25rem; flex: none; fill: none; s
 .contact-panel .actions { margin: 0; }
 .site-footer { display: flex; flex-wrap: wrap; gap: .65rem 1.5rem; justify-content: space-between; padding-block: 1.2rem 1.65rem; border-top: 1px solid var(--line); font-size: .9rem; }
 .site-footer a { color: var(--accent); font-weight: 670; }
+.footer-motion {
+  display: inline-flex;
+  align-items: center;
+  gap: .42rem;
+  min-height: 2rem;
+  padding: .2rem .56rem;
+  border: 1px solid var(--line);
+  border-radius: .48rem;
+  background: var(--glass);
+  color: var(--muted);
+}
+.footer-motion:hover { color: var(--accent); border-color: var(--accent); }
+.footer-motion svg { width: .94rem; height: .94rem; }
 
 .section-rail {
   position: fixed;
@@ -607,12 +666,12 @@ svg { display: block; width: 1.25rem; height: 1.25rem; flex: none; fill: none; s
   [data-ambient-ready] .ambient::after { animation: drift-light 17s ease-in-out infinite alternate; }
   [data-ambient-ready] .hero::before { --grid-unit: 2.5rem; animation: drift-grid 15s linear infinite alternate; }
   [data-ambient-ready] .hero::after { animation: drift-light 15s ease-in-out infinite alternate; }
-  [data-ambient-ready] .availability span::after { animation: pulse-availability 3.3s var(--ease) infinite; }
+  [data-ambient-ready] .availability-dot::after { animation: pulse-availability 3.3s var(--ease) infinite; }
   [data-ambient-motion="paused"] .ambient::before,
   [data-ambient-motion="paused"] .ambient::after,
   [data-ambient-motion="paused"] .hero::before,
   [data-ambient-motion="paused"] .hero::after,
-  [data-ambient-motion="paused"] .availability span::after {
+  [data-ambient-motion="paused"] .availability-dot::after {
     animation-play-state: paused;
   }
   .is-visible:focus-within, .hero-copy .actions:focus-within, .case-nav:focus-within { animation: none; }
@@ -698,8 +757,8 @@ svg { display: block; width: 1.25rem; height: 1.25rem; flex: none; fill: none; s
   .background-grid, .credentials-grid { gap: 1.5rem; }
   .skill-list > div { grid-template-columns: 1fr; gap: .15rem; }
 }
-@media (max-width: 760px) {
-  :root { --header-height: 3.85rem; --rise: 1.375rem; --stagger: 85ms; }
+@media (max-width: 840px) {
+  :root { --header-height: 3.85rem; }
   .site-header { position: relative; }
   .js-ready .site-header { position: sticky; }
   .header-inner { flex-wrap: wrap; gap: .4rem; padding-block: .45rem; }
@@ -725,6 +784,9 @@ svg { display: block; width: 1.25rem; height: 1.25rem; flex: none; fill: none; s
   .js-ready .main-nav a { min-height: 2.75rem; padding-inline: .35rem; }
   .js-ready .main-nav a[aria-current]::after { inset-inline: .35rem auto; width: 1.5rem; }
   .js-ready .menu-toggle { display: grid; }
+}
+@media (max-width: 760px) {
+  :root { --rise: 1.375rem; --stagger: 85ms; }
   .hero-inner { grid-template-columns: minmax(0, 1.45fr) minmax(0, .9fr); column-gap: 1.1rem; }
   .hero h1 { font-size: clamp(2.65rem, 8.2vw, 4.25rem); }
   .projects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -748,8 +810,11 @@ svg { display: block; width: 1.25rem; height: 1.25rem; flex: none; fill: none; s
 }
 @media (max-height: 375px) { .section-rail { display: none; } }
 @media (max-width: 380px) {
+  .brand { gap: .4rem; font-size: .86rem; }
+  .brand-mark { width: 2rem; height: 2rem; }
   .header-controls { gap: .3rem; }
   .header-controls .icon-button { inline-size: 2.5rem; block-size: 2.5rem; }
+  .language-switch { min-height: 2.5rem; grid-template-columns: repeat(2, minmax(2rem, 1fr)); }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

@@ -1,4 +1,5 @@
 (() => {
+  const text = window.portfolioI18n?.text ?? ((key, english) => english);
   const chart = document.querySelector('.benchmark-chart');
   const scenario = document.querySelector('#chart-scenario');
   const metric = document.querySelector('#chart-metric');
@@ -26,7 +27,7 @@
       row.querySelector('.chart-bar').style.setProperty('--fraction', String(values[index] / limit));
       row.querySelector('strong').textContent = values[index];
     }
-    scale.textContent = `Scale: 0–${limit} across all scenarios`;
+    scale.textContent = text('chart-scale', `Scale: 0–${limit} across all scenarios`).replace('{limit}', limit);
     summary.textContent = `${scenario.selectedOptions[0].text}, ${metric.selectedOptions[0].text}. ` +
       entries.map((entry, index) => `${entry.cells[0].textContent}: ${values[index]}`).join(', ');
   }
@@ -34,6 +35,7 @@
   draw();
   scenario.addEventListener('change', draw);
   metric.addEventListener('change', draw);
+  document.addEventListener('portfolio:languagechange', draw);
   chart.hidden = false;
   document.querySelector('.benchmark-tables').open = false;
 })();

@@ -55,7 +55,7 @@
   color: var(--ink);
   font-size: .8rem;
   font-weight: 700;
-  content: "Enlarge";
+  content: attr(data-enlarge-label);
 }
 .evidence-card a:hover::after { background: var(--accent); color: var(--on-accent); }
 .evidence-card img { width: 100%; object-fit: cover; object-position: top; }

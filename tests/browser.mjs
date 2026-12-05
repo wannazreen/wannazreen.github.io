@@ -352,6 +352,69 @@ async function ambientMotion() {
   console.log('Ambient motion pauses, persists between pages, and respects reduced motion');
 }
 
+async function languages() {
+  const dictionary = JSON.parse(await readFile(new URL('../assets/i18n/ms-MY.json', import.meta.url), 'utf8'));
+  for (const colorScheme of ['light', 'dark']) {
+    const context = await browser.newContext({ locale: 'ms-MY', colorScheme, reducedMotion: 'reduce' });
+    const page = await context.newPage();
+    await page.setViewportSize({ width: 390, height: 844 });
+    await monitor(page);
+    await page.goto(base);
+    assert.equal(await page.locator('html').getAttribute('lang'), 'en');
+    await page.getByRole('button', { name: 'Bahasa Melayu' }).press('Enter');
+    await page.locator('html[lang="ms-MY"]').waitFor();
+    assert.equal(await page.getByRole('button', { name: 'Bahasa Melayu' }).getAttribute('aria-pressed'), 'true');
+    assert.match(await page.title(), /Pelajar Teknologi Maklumat/);
+    assert.match(await page.locator('meta[name="description"]').getAttribute('content'), /latihan industri/);
+    assert.equal(await page.getByRole('link', { name: 'Lihat Resume (Bahasa Inggeris)' }).getAttribute('href'), 'resume.pdf');
+    await page.getByRole('button', { name: 'Buka menu navigasi' }).press('Enter');
+    assert.equal(await page.locator(':focus').textContent(), 'Projek');
+    await page.keyboard.press('Escape');
+    await page.getByRole('button', { name: 'IoT', exact: true }).click();
+    assert.equal(await page.locator('#project-count').textContent(), '1 projek dipaparkan');
+    await page.getByRole('button', { name: 'Semua', exact: true }).click();
+
+    for (const [path, heading] of [['/', 'Projek Akademik'], [casePath, 'Penilaian Algoritma Genetik']]) {
+      await page.goto(base + path);
+      await page.locator('html[lang="ms-MY"]').waitFor();
+      assert.ok(await page.getByRole('heading', { name: heading, exact: true }).isVisible());
+      const missing = await page.evaluate(dictionary => {
+        const absent = [];
+        for (const element of document.querySelectorAll('*')) {
+          for (const attr of element.attributes) {
+            if (attr.name.startsWith('data-i18n') && !Object.hasOwn(dictionary, attr.value)) absent.push(attr.value);
+          }
+        }
+        return absent;
+      }, dictionary);
+      assert.deepEqual(missing, []);
+      for (const width of [320, 390, 768, 841, 1024, 1440]) {
+        await page.setViewportSize({ width, height: 844 });
+        const overflow = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth);
+        assert.equal(overflow, false, `BM overflow at ${width}px on ${path}`);
+      }
+      await accessibility(page, `BM ${colorScheme} ${path}`);
+    }
+
+    await page.locator('#chart-scenario').selectOption('D');
+    assert.deepEqual(await page.locator('.chart-row strong').allTextContents(), ['7', '7', '6', '6']);
+    assert.match(await page.locator('.chart-summary').textContent(), /Komitmen.*Kelewatan berwajaran/);
+    await page.getByRole('link', { name: 'Besarkan rajah seni bina asal' }).click();
+    assert.equal(await page.locator('dialog h2').textContent(), 'Rajah seni bina asal');
+    await page.getByRole('button', { name: 'Tutup pratonton' }).click();
+    const missing = await page.goto(base + '/missing-page');
+    assert.equal(missing.status(), 404);
+    await page.locator('html[lang="ms-MY"]').waitFor();
+    assert.match(await page.title(), /Halaman tidak ditemui/);
+    await page.getByRole('button', { name: 'English' }).press('Enter');
+    assert.match(await page.title(), /Page not found/);
+    await page.getByRole('link', { name: 'Portfolio home' }).click();
+    assert.equal(await page.locator('html').getAttribute('lang'), 'en');
+    await context.close();
+  }
+  console.log('Bilingual pages, localized controls and metadata, and language persistence verified');
+}
+
 async function measure() {
   const samples = {};
   for (const path of ['/', casePath, '/__baseline']) {
@@ -413,6 +476,7 @@ try {
   await interactions();
   await motion();
   await ambientMotion();
+  await languages();
   assert.deepEqual([...errors], [], 'Unexpected browser console errors or failed requests');
   if (process.env.PORTFOLIO_PERFORMANCE === '1' && options[channel] === chromium) await measure();
   const source = await readFile(new URL('../index.html', import.meta.url));
