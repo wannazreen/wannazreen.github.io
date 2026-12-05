@@ -330,6 +330,28 @@ async function motion() {
   console.log('Award entrance opacity and position at start, intermediate and end:', samples);
 }
 
+async function ambientMotion() {
+  const page = await browser.newPage({ reducedMotion: 'no-preference' });
+  await monitor(page);
+  const grid = page.locator('.ambient');
+  const gridState = () => grid.evaluate(element => getComputedStyle(element, '::before').animationPlayState);
+  await page.goto(base);
+  await page.locator('html[data-ambient-ready]').waitFor();
+  assert.equal(await gridState(), 'running');
+  await page.getByRole('button', { name: 'Pause ambient motion' }).press('Enter');
+  assert.equal(await gridState(), 'paused');
+  await page.goto(base + casePath);
+  await page.locator('html[data-ambient-ready]').waitFor();
+  assert.equal(await gridState(), 'paused');
+  await page.getByRole('button', { name: 'Resume ambient motion' }).press('Enter');
+  assert.equal(await gridState(), 'running');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  assert.equal(await grid.evaluate(element => getComputedStyle(element, '::before').animationName), 'none');
+  assert.equal(await page.locator('.ambient-toggle').isVisible(), false);
+  await page.close();
+  console.log('Ambient motion pauses, persists between pages, and respects reduced motion');
+}
+
 async function measure() {
   const samples = {};
   for (const path of ['/', casePath, '/__baseline']) {
@@ -390,6 +412,7 @@ try {
   await layouts();
   await interactions();
   await motion();
+  await ambientMotion();
   assert.deepEqual([...errors], [], 'Unexpected browser console errors or failed requests');
   if (process.env.PORTFOLIO_PERFORMANCE === '1' && options[channel] === chromium) await measure();
   const source = await readFile(new URL('../index.html', import.meta.url));

@@ -20,6 +20,7 @@
   <script src="assets/js/theme.js"></script>
   <link rel="stylesheet" href="assets/css/site.css">
   <script src="assets/js/site.js" defer></script>
+  <script src="assets/js/ambient.js" defer></script>
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -36,6 +37,7 @@
   </script>
 </head>
 <body>
+  <div class="ambient" aria-hidden="true"><div class="ambient-spotlight"></div></div>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="shell header-inner">
@@ -48,6 +50,10 @@
         <a href="#contact">Contact</a>
       </nav>
       <div class="header-controls">
+        <button type="button" class="icon-button ambient-toggle" aria-label="Pause ambient motion" title="Pause ambient motion" hidden>
+          <svg class="motion-pause" aria-hidden="true"><use href="assets/icons/symbols.svg#pause"></use></svg>
+          <svg class="motion-play" aria-hidden="true"><use href="assets/icons/symbols.svg#play"></use></svg>
+        </button>
         <button type="button" class="icon-button theme-toggle" aria-label="Switch to dark theme" hidden>
           <svg class="moon" aria-hidden="true"><use href="assets/icons/symbols.svg#moon"></use></svg>
           <svg class="sun" aria-hidden="true"><use href="assets/icons/symbols.svg#sun"></use></svg>
