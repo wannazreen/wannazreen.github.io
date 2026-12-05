@@ -253,6 +253,32 @@ async function interactions() {
       assert.deepEqual(actual.map(Number), scores, `Scenario ${testCase} metric ${index}`);
     }
   }
+  const durationResults = {
+    all: [['3.69', '3.83', '3.68'], ['6.06', '7.10', '6.14'], ['0.365', '0.130', '0.349']],
+    accepted: [['3.13', '3.34', '3.14'], ['4.43', '5.63', '4.63'], ['0.473', '0.150', '0.426']],
+    stress: [['15.53', '16.96', '15.52'], ['18.90', '21.06', '18.95'], ['−1.007', '−1.493', '−1.018']],
+  };
+  for (const [dataset, metrics] of Object.entries(durationResults)) {
+    await page.locator('#duration-dataset').selectOption(dataset);
+    for (const [index, scores] of metrics.entries()) {
+      await page.locator('#duration-metric').selectOption(String(index));
+      assert.deepEqual(await page.locator('.duration-value').allTextContents(), scores);
+    }
+  }
+  const chartGeometry = await page.locator('.duration-chart').evaluate(chart => {
+    const track = chart.querySelector('.chart-track');
+    const zero = track.clientWidth * parseFloat(chart.style.getPropertyValue('--zero')) / 100;
+    const bar = track.querySelector('.chart-bar');
+    return bar.offsetLeft < zero && Math.abs(bar.offsetLeft + bar.offsetWidth - zero) < 2;
+  });
+  assert.ok(chartGeometry, 'A negative R² bar extends to the left of zero');
+  await page.locator('.duration-tables summary').press('Enter');
+  assert.equal(await page.locator('[data-duration-dataset]:visible').count(), 3);
+  for (const name of ['Enlarge the prefilled production form', 'Enlarge the supported duration example', 'Enlarge the example with no estimate']) {
+    await page.getByRole('link', { name, exact: true }).press('Enter');
+    await page.locator('dialog[open] img').evaluate(image => image.decode());
+    await page.keyboard.press('Escape');
+  }
   await page.getByRole('link', { name: 'Enlarge GA scheduling comparison' }).press('Enter');
   const dialog = page.locator('dialog');
   assert.equal(await dialog.isVisible(), true);
@@ -291,6 +317,7 @@ async function interactions() {
   await fallbackPage.goto(base + casePath);
   assert.equal(await fallbackPage.locator('.benchmark-tables').getAttribute('open'), '');
   assert.equal(await fallbackPage.locator('table[data-scenario]').count(), 4);
+  assert.equal(await fallbackPage.locator('[data-duration-dataset]:visible').count(), 3);
   await fallback.close();
   console.log('Interaction, keyboard, 404, PDF, benchmark and no-JavaScript tests passed');
 }
@@ -438,6 +465,10 @@ async function languages() {
     await page.locator('#chart-scenario').selectOption('D');
     assert.deepEqual(await page.locator('.chart-row strong').allTextContents(), ['7', '7', '6', '6']);
     assert.match(await page.locator('.chart-summary').textContent(), /Komitmen.*Kelewatan berwajaran/);
+    await page.locator('#duration-dataset').selectOption('stress');
+    await page.locator('#duration-metric').selectOption('2');
+    assert.deepEqual(await page.locator('.duration-value').allTextContents(), ['−1.007', '−1.493', '−1.018']);
+    assert.match(await page.locator('.duration-summary').textContent(), /Set ujian tekanan.*Pepohon keputusan.*−1\.007/);
     await page.getByRole('link', { name: 'Besarkan rajah seni bina asal' }).click();
     assert.equal(await page.locator('dialog h2').textContent(), 'Rajah seni bina asal');
     await page.getByRole('button', { name: 'Tutup pratonton' }).click();

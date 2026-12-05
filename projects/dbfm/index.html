@@ -4,26 +4,27 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title data-i18n="case-title-meta">DBFM Technical Case Study | Wan Muhammad Nazreen</title>
-  <meta name="description" content="Technical case study of a Laravel bookkeeping and finance management system, with scheduling demos, synthetic Genetic Algorithm benchmarks and recorded automated tests." data-i18n-content="case-description-meta">
+  <meta name="description" content="DBFM case study covering OEM cosmetics operations, transaction safeguards, Genetic Algorithm scheduling, Decision Tree duration estimation, automated tests and a private Azure pilot." data-i18n-content="case-description-meta">
   <meta name="theme-color" content="#102b2b">
   <link rel="canonical" href="https://wannazreen.github.io/projects/dbfm/">
   <meta property="og:type" content="article">
   <meta property="og:title" content="DBFM Technical Case Study | Wan Muhammad Nazreen" data-i18n-content="case-title-meta">
-  <meta property="og:description" content="Role-based workflows, Genetic Algorithm scheduling, synthetic benchmarks and recorded test evidence." data-i18n-content="case-social-description">
+  <meta property="og:description" content="Laravel operations, synthetic scheduling and duration evaluations, database reliability tests and evidence from a private Microsoft Azure pilot." data-i18n-content="case-social-description">
   <meta property="og:url" content="https://wannazreen.github.io/projects/dbfm/">
-  <meta property="og:image" content="https://wannazreen.github.io/assets/images/dbfm/scheduling-comparison.png">
+  <meta property="og:image" content="https://wannazreen.github.io/assets/images/dbfm/production-prefill.webp">
   <meta property="og:image:width" content="1440">
   <meta property="og:image:height" content="1000">
-  <meta property="og:image:alt" content="DBFM application comparing scheduling methods on fictional orders" data-i18n-content="case-social-image-alt">
+  <meta property="og:image:alt" content="Prefilled DBFM production form with a duration estimate for a fictional order" data-i18n-content="case-social-image-alt">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
   <script src="../../assets/js/theme.js"></script>
-  <link rel="stylesheet" href="../../assets/css/site.css?v=9.1">
-  <link rel="stylesheet" href="../../assets/css/case-study.css">
-  <script src="../../assets/js/i18n.js?v=9.2" defer></script>
+  <link rel="stylesheet" href="../../assets/css/site.css?v=9.3">
+  <link rel="stylesheet" href="../../assets/css/case-study.css?v=9.3">
+  <script src="../../assets/js/i18n.js?v=9.3" defer></script>
   <script src="../../assets/js/site.js" defer></script>
   <script src="../../assets/js/ambient.js?v=9.1" defer></script>
   <script src="../../assets/js/benchmarks.js" defer></script>
+  <script src="../../assets/js/duration-chart.js" defer></script>
 </head>
 <body class="case-page">
   <div class="ambient" aria-hidden="true"><div class="ambient-spotlight"></div></div>
@@ -58,36 +59,49 @@
         <a class="breadcrumb" href="../../#projects" data-i18n="academic-projects">Academic projects</a>
         <div class="case-hero-grid">
           <div>
-            <p class="eyebrow" data-i18n="final-year-project-october-2026-present-in">Final year project · October 2026 – Present · In progress</p>
+            <p class="eyebrow" data-i18n="case-period">Final year project · October 2026–present</p>
             <h1 id="case-title" lang="en">Digitalized Bookkeeping and Finance Management<span>.</span></h1>
-            <p class="hero-intro" data-i18n="dbfm-connects-orders-purchasing-inventory-production-and">DBFM connects orders, purchasing, inventory, production and financial reporting in a role-based web application.</p>
+            <p class="case-status" data-i18n="case-status">Core implementation developed. Academic evaluation is ongoing.</p>
+            <p class="hero-intro" data-i18n="case-intro-current">I built DBFM to coordinate customer orders, purchasing, inventory, production and financial reporting for an OEM cosmetics manufacturing workflow. Staff, Finance and Admin work from the same records, with role checks and transactions protecting stock and production reservations.</p>
           </div>
           <nav class="case-nav" aria-label="Case study contents" data-i18n-aria-label="case-study-contents">
             <a href="#workflow" data-i18n="workflows">Workflows</a>
             <a href="#architecture" data-i18n="architecture">Architecture</a>
             <a href="#scheduling" data-i18n="scheduling-demo">Scheduling demo</a>
-            <a href="#testing" data-i18n="recorded-tests">Recorded tests</a>
             <a href="#benchmarks" data-i18n="benchmarks">Benchmarks</a>
+            <a href="#duration" data-i18n="case-nav-duration">Duration estimation</a>
+            <a href="#testing" data-i18n="recorded-tests">Recorded tests</a>
+            <a href="#deployment" data-i18n="case-nav-cloud">Azure pilot</a>
+            <a href="#limitations" data-i18n="case-nav-limits">Limitations</a>
           </nav>
         </div>
-        <ul class="tags" aria-label="Technology stack" data-i18n-aria-label="technology-stack"><li>PHP</li><li>Laravel</li><li>MySQL</li><li>Blade</li><li>Bootstrap</li><li>JavaScript</li><li data-i18n="genetic-algorithm">Genetic Algorithm</li></ul>
+        <ul class="tags" aria-label="Technology stack" data-i18n-aria-label="technology-stack"><li>PHP</li><li>Laravel</li><li>MySQL</li><li>Blade</li><li>Bootstrap</li><li>JavaScript</li><li data-i18n="genetic-algorithm">Genetic Algorithm</li><li data-i18n="decision-tree">Decision Tree</li></ul>
       </div>
     </section>
 
     <section class="section shell" id="workflow" aria-labelledby="workflow-title">
       <header class="section-heading reveal">
-        <div><p class="eyebrow" data-i18n="project-overview">Project overview</p><h2 id="workflow-title" data-i18n="from-purchase-request-to-production">From purchase request to production</h2></div>
+        <div><p class="eyebrow" data-i18n="project-overview">Project overview</p><h2 id="workflow-title" data-i18n="workflow-heading">From customer order to financial reporting</h2></div>
       </header>
-      <p class="line-length" data-i18n="a-customer-order-affects-several-teams-from">A customer order affects several teams, from the staff tracking stock and output to Finance and Admin reviewing purchases. I built DBFM to connect those handoffs and show each role the records and decisions it needs.</p>
-      <h3 class="flow-title" data-i18n="purchase-approval-workflow">Purchase approval workflow</h3>
-      <ol class="workflow">
-        <li><strong data-i18n="staff-submits">Staff submits</strong><p data-i18n="creates-orders-and-purchase-requests-records-incoming">Creates orders and purchase requests, records incoming materials and tracks production.</p></li>
-        <li><strong data-i18n="finance-reviews">Finance reviews</strong><p data-i18n="reviews-purchase-requests-and-monitors-expenses-and">Reviews purchase requests and monitors expenses and financial reports.</p></li>
-        <li><strong data-i18n="admin-approves">Admin approves</strong><p data-i18n="gives-final-purchase-approval-and-monitors-stock">Gives final purchase approval and monitors stock, orders and production activity.</p></li>
-      </ol>
-      <p class="line-length" data-i18n="production-tracking-records-batch-output-material-consumption">Production tracking records batch output, material consumption, waste and yield. Fulfilment checks account for quantities already reserved for orders.</p>
+      <p class="line-length" data-i18n="workflow-problem">Separate records can hide order commitments, create stock discrepancies and make it hard to judge whether a due date is realistic. I built DBFM to support accountable handoffs and show each role the records it needs.</p>
+      <ul class="workflow role-cards">
+        <li><strong data-i18n="workflow-staff">Staff</strong><p data-i18n="workflow-staff-body">Manage customers and suppliers, record multi-product orders, request and receive materials, maintain capacity settings and record production.</p></li>
+        <li><strong data-i18n="workflow-finance">Finance</strong><p data-i18n="workflow-finance-body">Review purchase requests first, maintain expense records and report completed-order revenue separately from purchase estimates.</p></li>
+        <li><strong data-i18n="workflow-admin">Admin</strong><p data-i18n="workflow-admin-body">Make final purchase decisions, monitor inventory and production, manage users and review activity logs and operational reports.</p></li>
+      </ul>
+      <details class="simple-details">
+        <summary data-i18n="workflow-expand">Follow an order through DBFM</summary>
+        <ol class="workflow-steps">
+          <li data-i18n="workflow-demand">Staff records the customer order and its product lines.</li>
+          <li data-i18n="workflow-approval">If materials are needed, Staff submits a purchase request. Finance reviews it and Admin makes the final decision.</li>
+          <li data-i18n="workflow-receiving">Staff records partial or full material receipts on approved requests. The system updates the received balance and stock together.</li>
+          <li data-i18n="workflow-production">Staff plans a batch against available demand, then records material usage, waste and actual output. Completion records yield and checks fulfilment for every product in the order.</li>
+          <li data-i18n="workflow-financial">Finance reports completed-order revenue and recorded expenses. Approved purchase estimates remain a separate figure.</li>
+        </ol>
+        <p data-i18n="workflow-boundary">Purchasing requires human approval. The finance module covers operational reporting and expenses. Automated purchasing, a general ledger, online payments, payroll and tax management are outside its scope.</p>
+      </details>
       <h3 class="flow-title" id="showcase-title" data-i18n="role-specific-dashboards">Role-specific dashboards</h3>
-      <p class="line-length" data-i18n="these-development-screenshots-show-each-role-s">These development screenshots show each role’s interface with operational records and figures masked.</p>
+      <p class="line-length" data-i18n="dashboard-history">November development screenshots show the three role dashboards with operational records and figures masked.</p>
       <div class="evidence-grid evidence-grid-three">
 
             <figure class="evidence-card">
@@ -119,7 +133,7 @@
         <div class="architecture-grid">
           <ol class="architecture-flow reveal">
             <li><strong data-i18n="role-specific-web-views">Role-specific web views</strong><p data-i18n="blade-templates-render-the-admin-staff-and">Blade templates render the Admin, Staff and Finance interfaces with Bootstrap and JavaScript.</p></li>
-            <li><strong data-i18n="laravel-routes-and-middleware">Laravel routes and middleware</strong><p data-i18n="session-authentication-and-role-checks-control-access">Session authentication and role checks control access to controllers.</p></li>
+            <li><strong data-i18n="laravel-routes-and-middleware">Laravel routes and middleware</strong><p data-i18n="architecture-authorization">Laravel routes check the session, active-account status and role before dispatch. Controllers validate input and services coordinate business operations.</p></li>
             <li><strong data-i18n="controllers-and-services">Controllers and services</strong><p data-i18n="handle-orders-purchasing-inventory-scheduling-and-financial">Handle orders, purchasing, inventory, scheduling and financial reporting.</p></li>
             <li><strong data-i18n="eloquent-and-mysql">Eloquent and MySQL</strong><p data-i18n="models-persist-operational-records-in-mysql-laravel">Models persist operational records in MySQL. Laravel returns rendered Blade views to the browser.</p></li>
           </ol>
@@ -128,17 +142,66 @@
               <a href="../../assets/images/dbfm/architecture.png" data-preview="Original architecture diagram" data-enlarge-label="Enlarge" data-i18n-data-enlarge-label="enlarge" data-alt="DBFM layers from role-specific Blade views through routing and services to Eloquent and MySQL." aria-label="Enlarge Original architecture diagram" data-i18n-data-preview="original-architecture-diagram" data-i18n-data-alt="dbfm-layers-from-role-specific-blade-views" data-i18n-aria-label="enlarge-original-architecture-diagram">
                 <img src="../../assets/images/dbfm/architecture-preview.webp" width="680" height="511" loading="lazy" decoding="async" alt="DBFM layers from role-specific Blade views through routing and services to Eloquent and MySQL." data-i18n-alt="dbfm-layers-from-role-specific-blade-views">
               </a>
-              <figcaption><strong data-i18n="original-architecture-diagram">Original architecture diagram</strong><p data-i18n="recorded-system-design-for-the-laravel-application">Recorded system design for the Laravel application.</p></figcaption>
+              <figcaption><strong data-i18n="original-architecture-diagram">Original architecture diagram</strong><p data-i18n="architecture-original-context">Earlier diagram of the Laravel application layers.</p></figcaption>
             </figure>
+        </div>
+        <div class="evidence-block">
+          <h3 data-i18n="architecture-advisory">Advisory paths</h3>
+          <div class="advisory-branches">
+            <p data-i18n="architecture-worker">GA runs in a separate, bounded PHP CLI worker. Laravel supplies an input snapshot, and the worker evaluates it without database access.</p>
+            <p data-i18n="architecture-browser">The production form embeds a JSON tree model. JavaScript estimates duration in the browser using the selected product, unit and quantity.</p>
+          </div>
+          <p class="line-length" data-i18n="architecture-submit">Both paths provide advice. Database writes require an explicit user submission and server-side validation.</p>
+        </div>
+        <div class="evidence-block">
+          <h3 data-i18n="schema-title">MySQL schema · 5 December 2026</h3>
+          <dl class="case-stats schema-stats">
+            <div><dt data-i18n="schema-tables">InnoDB base tables</dt><dd>24</dd></div>
+            <div><dt data-i18n="schema-columns">Columns</dt><dd>182</dd></div>
+            <div><dt data-i18n="schema-fks">Physical foreign keys</dt><dd>10</dd></div>
+            <div><dt data-i18n="schema-indexes">Indexes</dt><dd>46</dd></div>
+            <div><dt data-i18n="schema-migrations">Applied migrations</dt><dd>31</dd></div>
+          </dl>
+          <p class="line-length" data-i18n="schema-distinction">Some links, including batch-to-order and product matching, are checked by application rules. They are separate from the physical foreign-key constraints counted here.</p>
+          <details class="simple-details">
+            <summary data-i18n="database-details">How transactions protect records</summary>
+            <dl class="compact-list">
+              <div><dt data-i18n="database-purchases">Purchase approval and inventory</dt><dd data-i18n="database-purchase-body">Approval and receiving lock the purchase request and recheck its state and remaining quantity. Stock deductions and their usage or waste records are committed together. If a conflicting write fails, the transaction can roll back without leaving a partial update.</dd></div>
+              <div><dt data-i18n="database-demand">Production reservations</dt><dd data-i18n="database-demand-body">Batch creation, output updates and order edits coordinate on the order row first. New writes recheck the remaining demand after existing output and reservations. Completing a short batch releases its unused reservation.</dd></div>
+              <div><dt data-i18n="database-decimal">Decimal quantities</dt><dd data-i18n="database-decimal-body">The yield migration widened planned and actual quantity columns to DECIMAL(10,2) while preserving existing data and the foreign key. It preserves new fractional quantities without recovering previously rounded precision.</dd></div>
+            </dl>
+          </details>
         </div>
       </div>
     </section>
 
     <section class="section shell" id="scheduling" aria-labelledby="scheduling-title">
       <header class="section-heading reveal">
-        <div><p class="eyebrow" data-i18n="fictional-application-demonstration">Fictional application demonstration</p><h2 id="scheduling-title" data-i18n="comparing-production-schedules">Comparing production schedules</h2></div>
+        <div><h2 id="scheduling-title" data-i18n="scheduling-heading">Production planning and scheduling</h2></div>
       </header>
-      <p class="line-length" data-i18n="the-application-evaluates-the-current-schedule-and">The application evaluates the current schedule and a Genetic Algorithm candidate on the same set of orders. The What-If preview accepts temporary dated production commitments and recalculates the comparison without saving those changes.</p>
+      <div class="architecture-grid planning-feature">
+        <div>
+          <h3 data-i18n="planning-prefill-title">From Current Scheduling to Plan Production</h3>
+          <p data-i18n="planning-prefill-body">Only Staff can open an eligible Current Scheduling recommendation in the production form. The system rechecks the order item and available quantity before prefilling the form, and validates them again on submission.</p>
+          <p data-i18n="ga-intro">Current Scheduling applies capacity to outstanding demand after recorded output and reservations. The GA preview scores a Current-like sequence and a GA sequence using the same input snapshot. What-If lets Staff explore temporary dated commitments. Both previews are advisory and leave production records unchanged.</p>
+        </div>
+        <figure class="evidence-card full-capture">
+        <a href="../../assets/images/dbfm/production-prefill.webp" data-preview="Prefilled production form" data-i18n-data-preview="planning-prefill-name" data-alt="Prefilled Staff production form for a fictional Moisture Essence 30ml order with 142 pieces and a 10.1-hour duration estimate" data-i18n-data-alt="planning-prefill-alt" data-enlarge-label="Enlarge" data-i18n-data-enlarge-label="enlarge" aria-label="Enlarge the prefilled production form" data-i18n-aria-label="planning-prefill-open">
+          <img src="../../assets/images/dbfm/production-prefill-preview.webp" width="900" height="625" loading="lazy" decoding="async" alt="Prefilled Staff production form for a fictional Moisture Essence 30ml order with 142 pieces and a 10.1-hour duration estimate" data-i18n-alt="planning-prefill-alt">
+        </a>
+        <figcaption><strong data-i18n="planning-prefill-name">Prefilled production form</strong><p data-i18n="planning-prefill-caption">Current local capture. A fictional Moisture Essence 30ml order prefilled 142 pieces and showed a 10.1-hour estimate. The form was left unsubmitted.</p></figcaption>
+      </figure>
+      </div>
+      <details class="simple-details">
+        <summary data-i18n="ga-method">How the Genetic Algorithm schedules work</summary>
+        <ul class="workflow-steps">
+          <li data-i18n="ga-representation">Each chromosome is a permutation of distinct eligible order-and-product requirements. The population starts with rule-based, earliest-due-date and priority-first sequences, plus reproducible seeded shuffles.</li>
+          <li data-i18n="ga-evolution">Tournament selection chooses parents. Order crossover changes the sequence while keeping each requirement once, swap mutation exchanges two positions, and elitism retains a strong candidate. Work budgets and stagnation limits bound the search.</li>
+          <li data-i18n="ga-evaluator">A shared evaluator assigns fixed dated commitments first, then distributes the remaining quantities within daily capacity using compatible units. It compares feasible schedules lexicographically, minimizing weighted tardiness first, late orders second and weighted completion third.</li>
+          <li data-i18n="ga-advisory">Incomplete commitments or incompatible units can prevent a comparison. An improved overall score can move a lower-priority order later, and a feasible schedule can still finish after a due date.</li>
+        </ul>
+      </details>
+      <h3 class="flow-title" data-i18n="historical-scheduling">25 November 2026 · Fictional application demonstration</h3>
       <p class="context-line" data-i18n="four-assessed-orders-800-pieces-day-ga">Four assessed orders · 800 pieces/day · GA seed 42</p>
       <div class="table-scroll">
         <table class="demo-results">
@@ -157,38 +220,16 @@
               <a href="../../assets/images/dbfm/scheduling-comparison.png" data-preview="GA scheduling comparison" data-enlarge-label="Enlarge" data-i18n-data-enlarge-label="enlarge" data-alt="The scheduling preview compares four assessed orders at 800 pieces per day using seed 42. The predicted scores appear in the preceding table." aria-label="Enlarge GA scheduling comparison" data-i18n-data-preview="ga-scheduling-comparison" data-i18n-data-alt="the-scheduling-preview-compares-four-assessed-orders" data-i18n-aria-label="enlarge-ga-scheduling-comparison">
                 <img src="../../assets/images/dbfm/scheduling-comparison-preview.webp" width="720" height="500" loading="lazy" decoding="async" alt="The scheduling preview compares four assessed orders at 800 pieces per day using seed 42. The predicted scores appear in the preceding table." data-i18n-alt="the-scheduling-preview-compares-four-assessed-orders">
               </a>
-              <figcaption><strong data-i18n="ga-scheduling-comparison">GA scheduling comparison</strong><p data-i18n="current-scheduling-and-the-ga-on-the">Current scheduling and the GA on the same fictional orders.</p></figcaption>
+              <figcaption><strong data-i18n="ga-scheduling-comparison">GA scheduling comparison</strong><p data-i18n="ga-history-caption">Current Scheduling and GA comparison in the recorded 25 November fictional application scenario.</p></figcaption>
             </figure>
             <figure class="evidence-card">
               <a href="../../assets/images/dbfm/what-if.png" data-preview="What-If scheduling preview" data-enlarge-label="Enlarge" data-i18n-data-enlarge-label="enlarge" data-alt="The What-If screen shows editable dated quantity allocations for six fictional batches followed by recalculated scores." aria-label="Enlarge What-If scheduling preview" data-i18n-data-preview="what-if-scheduling-preview" data-i18n-data-alt="the-what-if-screen-shows-editable-dated" data-i18n-aria-label="enlarge-what-if-scheduling-preview">
                 <img src="../../assets/images/dbfm/what-if-preview.webp" width="640" height="809" loading="lazy" decoding="async" alt="The What-If screen shows editable dated quantity allocations for six fictional batches followed by recalculated scores." data-i18n-alt="the-what-if-screen-shows-editable-dated">
               </a>
-              <figcaption><strong data-i18n="what-if-scheduling-preview">What-If scheduling preview</strong><p data-i18n="temporary-dated-allocations-for-six-fictional-batches">Temporary dated allocations for six fictional batches.</p></figcaption>
+              <figcaption><strong data-i18n="what-if-scheduling-preview">What-If scheduling preview</strong><p data-i18n="what-if-history-caption">Historical What-If capture showing temporary dated quantities across six fictional batches.</p></figcaption>
             </figure>
       </div>
       <p class="note" data-i18n="the-comparison-uses-predicted-scores-for-fictional">The comparison uses predicted scores for fictional orders. Material planning was outside the evaluation, and the preview only assesses eligible orders.</p>
-    </section>
-
-    <section class="section section-tint" id="testing" aria-labelledby="testing-title">
-      <div class="shell">
-        <header class="section-heading reveal">
-          <div><p class="eyebrow" data-i18n="recorded-dbfm-runs-24-25-november-2026">Recorded DBFM runs · 24–25 November 2026</p><h2 id="testing-title" data-i18n="automated-testing-evidence">Automated testing evidence</h2></div>
-        </header>
-        <dl class="case-stats"><div><dt data-i18n="phpunit-tests-passed">PHPUnit tests passed</dt><dd>430</dd></div><div><dt data-i18n="assertions">Assertions</dt><dd>3,448</dd></div><div><dt data-i18n="steps-in-one-playwright-workflow">Steps in one Playwright workflow</dt><dd>12</dd></div></dl>
-        <div class="architecture-grid">
-          <div>
-            <p data-i18n="the-recorded-playwright-workflow-in-chrome-followed">The recorded Playwright workflow in Chrome followed a fictional order through Staff, Finance and Admin, covering order entry, purchase approval, receiving, production completion and financial reporting.</p>
-            <p class="note" data-i18n="these-historical-dbfm-runs-used-isolated-sqlite">These historical DBFM runs used isolated SQLite fixtures. The published evidence is a summary of those runs. Full coverage, production MySQL performance and commercial readiness remain unverified.</p>
-          </div>
-
-            <figure class="evidence-card">
-              <a href="../../assets/images/dbfm/testing.png" data-preview="Recorded test summary" data-enlarge-label="Enlarge" data-i18n-data-enlarge-label="enlarge" data-alt="Recorded test figures for PHPUnit and Playwright on isolated SQLite fixtures, also given in the text above." aria-label="Enlarge Recorded test summary" data-i18n-data-preview="recorded-test-summary" data-i18n-data-alt="recorded-test-figures-for-phpunit-and-playwright" data-i18n-aria-label="enlarge-recorded-test-summary">
-                <img src="../../assets/images/dbfm/testing-preview.webp" width="680" height="328" loading="lazy" decoding="async" alt="Recorded test figures for PHPUnit and Playwright on isolated SQLite fixtures, also given in the text above." data-i18n-alt="recorded-test-figures-for-phpunit-and-playwright">
-              </a>
-              <figcaption><strong data-i18n="recorded-test-summary">Recorded test summary</strong><p data-i18n="summary-of-the-24-25-november-2026">Summary of the 24–25 November 2026 DBFM runs.</p></figcaption>
-            </figure>
-        </div>
-      </div>
     </section>
 
     <section class="section shell" id="benchmarks" aria-labelledby="benchmarks-title">
@@ -196,6 +237,7 @@
         <div><p class="eyebrow" data-i18n="controlled-academic-benchmark-synthetic-scenarios">Controlled academic benchmark · Synthetic scenarios</p><h2 id="benchmarks-title" data-i18n="genetic-algorithm-evaluation">Genetic Algorithm evaluation</h2></div>
       </header>
       <p class="line-length" data-i18n="the-colab-evaluation-compared-the-ga-with">The Colab evaluation compared the GA with rule-based, earliest-due-date and priority-first schedules. It used PHP 8.3.6 on Linux and a 9 November 2026 snapshot with capacity of 100 pieces per day.</p>
+      <p class="line-length evidence-block" data-i18n="ga-replay">The 5 December 2026 replay on Windows with PHP 8.3.36 reproduced the results for all 32 method-and-seed rows: 12 baseline rows and 20 seeded GA runs. It also reproduced all four exhaustive optima using the same 9 November snapshot and 100-piece daily capacity.</p>
       <dl class="case-stats">
         <div><dt data-i18n="synthetic-scenarios">Synthetic scenarios</dt><dd>4</dd></div>
         <div><dt data-i18n="baseline-methods">Baseline methods</dt><dd>3</dd></div>
@@ -287,8 +329,20 @@
           <p data-i18n="the-ga-took-longer-than-the-simpler">The GA took longer than the simpler baselines in these small recorded runs. The exhaustive comparison applies to the tested instances. Larger schedules and industrial workloads remain untested.</p>
         </div>
       </div>
+      <div class="table-scroll evidence-block">
+        <table class="timing-table">
+          <caption data-i18n="ga-timing-title">Engine execution time (ms)</caption>
+          <thead><tr><th scope="col" data-i18n="ga-environment">Experimental run</th><th scope="col" data-i18n="baseline-methods">Baseline methods</th><th scope="col" data-i18n="genetic-algorithm">Genetic Algorithm</th></tr></thead>
+          <tbody>
+            <tr><th scope="row" data-i18n="ga-colab">Colab · Linux, PHP 8.3.6</th><td>0.051–0.106</td><td>9.541–27.960</td></tr>
+            <tr><th scope="row" data-i18n="ga-windows">5 December replay · Windows, PHP 8.3.36</th><td>0.015–0.280</td><td>2.789–5.154</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="line-length evidence-block" data-i18n="ga-timing-scope">GA costs more computation than evaluating a single baseline sequence. The ranges cover individual engine samples only. They do not represent application response times, a comparison of platforms under matched conditions or production load.</p>
       <details class="simple-details benchmark-originals">
-        <summary data-i18n="original-colab-output-screenshots">Original Colab output screenshots</summary>
+        <summary data-i18n="ga-archive">Archived Linux output screenshots</summary>
+        <p data-i18n="ga-archive-note">The archived screenshots corroborate the scores and optima. Their timing samples are from a separate recording and differ from the Colab export summarized above.</p>
         <ul class="original-links">
           <li><a class="text-link" href="../../assets/images/dbfm/benchmark-a.webp" data-preview="Scenario A · Normal" data-alt="Original Colab output for scenario A, including seed-level scores, runtime and exhaustive comparison." data-i18n-data-preview="scenario-a-normal" data-i18n-data-alt="scenario-a-original-alt" data-i18n="scenario-a-normal">Scenario A · Normal</a></li>
           <li><a class="text-link" href="../../assets/images/dbfm/benchmark-b.webp" data-preview="Scenario B · Tight and overdue" data-alt="Original Colab output for scenario B, including seed-level scores, runtime and exhaustive comparison." data-i18n-data-preview="scenario-b-tight-and-overdue" data-i18n-data-alt="scenario-b-original-alt" data-i18n="scenario-b-tight-and-overdue">Scenario B · Tight and overdue</a></li>
@@ -296,6 +350,170 @@
           <li><a class="text-link" href="../../assets/images/dbfm/benchmark-d.webp" data-preview="Scenario D · Commitments" data-alt="Original Colab output for scenario D, including seed-level scores, runtime and exhaustive comparison." data-i18n-data-preview="scenario-d-commitments" data-i18n-data-alt="scenario-d-original-alt" data-i18n="scenario-d-commitments">Scenario D · Commitments</a></li>
         </ul>
       </details>
+    </section>
+
+    <section class="section section-tint" id="duration" aria-labelledby="duration-title">
+      <div class="shell">
+        <header class="section-heading reveal">
+          <div><p class="eyebrow" data-i18n="duration-label">Decision Tree V3</p><h2 id="duration-title" data-i18n="duration-heading">Estimating batch duration</h2></div>
+        </header>
+        <p class="line-length" data-i18n="duration-intro">The current local production form estimates elapsed hours from planned quantity using a shallow regression tree for each supported product and unit. I trained the model in Python on synthetic operating assumptions, exported it as JSON and verified JavaScript inference in the browser. It needs no external inference service.</p>
+        <dl class="case-stats paired-stats">
+          <div><dt data-i18n="duration-coverage">Fictional catalogue products accepted</dt><dd>9/10</dd></div>
+          <div><dt data-i18n="duration-inputs">Eligible whole-piece input combinations</dt><dd>1,438</dd></div>
+        </dl>
+        <p class="line-length" data-i18n="duration-advice">Estimates help Staff review a plan. They are not saved or used by GA or Current Scheduling. Unsupported products, units or quantities receive no estimate.</p>
+        <details class="simple-details">
+          <summary data-i18n="duration-protocol">Dataset, validation and release criteria</summary>
+          <p data-i18n="duration-split">The synthetic datasets contain 1,440 training, 480 validation and 480 held-out batches, plus a separate 480-batch stress set. Campaigns were separated chronologically to test on later batches.</p>
+          <p data-i18n="duration-validation">Validation compared tree depths 1–4 before held-out evaluation against a per-product median and a quantity-aware linear baseline. Acceptance criteria were fixed before held-out testing. The nine accepted products are a coverage count, and the two legacy calendar-day widgets sit outside the V3 catalogue count.</p>
+        </details>
+        <section class="benchmark-chart duration-chart evidence-block" aria-labelledby="duration-chart-title" hidden>
+          <div class="chart-heading">
+            <div><h3 id="duration-chart-title" data-i18n="duration-evaluation">Compare duration models</h3><p data-i18n="duration-metrics-help">Lower MAE and RMSE are better. Higher R² is better and may be negative.</p></div>
+            <div class="chart-controls">
+              <label><span data-i18n="duration-dataset">Dataset</span><select id="duration-dataset"><option value="all" data-i18n="duration-all">All held-out records (480)</option><option value="accepted" data-i18n="duration-accepted">Held-out · accepted (432)</option><option value="stress" data-i18n="duration-stress">Stress dataset (480)</option></select></label>
+              <label><span data-i18n="metric">Metric</span><select id="duration-metric"><option value="0" data-i18n="duration-mae">MAE (hours)</option><option value="1" data-i18n="duration-rmse">RMSE (hours)</option><option value="2" data-i18n="duration-r2">R²</option></select></label>
+            </div>
+          </div>
+          <div class="chart-body" aria-hidden="true">
+            <div class="chart-row chart-ga">
+              <span data-i18n="duration-label">Decision Tree V3</span>
+              <span class="chart-track"><span class="chart-bar"></span></span>
+              <span class="duration-value"></span>
+            </div>
+            <div class="chart-row">
+              <span data-i18n="duration-median">Product median</span>
+              <span class="chart-track"><span class="chart-bar"></span></span>
+              <span class="duration-value"></span>
+            </div>
+            <div class="chart-row">
+              <span data-i18n="duration-linear">Quantity-aware linear model</span>
+              <span class="chart-track"><span class="chart-bar"></span></span>
+              <span class="duration-value"></span>
+            </div>
+            <div class="duration-axis chart-row"><span></span><span class="duration-ticks"></span><span></span></div>
+          </div>
+          <p class="visually-hidden duration-summary" role="status"></p>
+        </section>
+        <details class="simple-details duration-tables" open>
+          <summary data-i18n="duration-tables">Duration evaluation data tables</summary>
+          <div class="table-grid">
+          <div class="table-scroll">
+            <table data-duration-dataset="all">
+              <caption data-i18n="duration-all">All held-out records (480)</caption>
+              <thead><tr><th scope="col" data-i18n="duration-model">Model</th><th scope="col" data-i18n="duration-mae">MAE (hours)</th><th scope="col" data-i18n="duration-rmse">RMSE (hours)</th><th scope="col" data-i18n="duration-r2">R²</th></tr></thead>
+              <tbody>
+              <tr><th scope="row" data-i18n="duration-label">Decision Tree V3</th><td>3.69</td><td>6.06</td><td>0.365</td></tr>
+              <tr><th scope="row" data-i18n="duration-median">Product median</th><td>3.83</td><td>7.10</td><td>0.130</td></tr>
+              <tr><th scope="row" data-i18n="duration-linear">Quantity-aware linear model</th><td>3.68</td><td>6.14</td><td>0.349</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="table-scroll">
+            <table data-duration-dataset="accepted">
+              <caption data-i18n="duration-accepted">Held-out · accepted (432)</caption>
+              <thead><tr><th scope="col" data-i18n="duration-model">Model</th><th scope="col" data-i18n="duration-mae">MAE (hours)</th><th scope="col" data-i18n="duration-rmse">RMSE (hours)</th><th scope="col" data-i18n="duration-r2">R²</th></tr></thead>
+              <tbody>
+              <tr><th scope="row" data-i18n="duration-label">Decision Tree V3</th><td>3.13</td><td>4.43</td><td>0.473</td></tr>
+              <tr><th scope="row" data-i18n="duration-median">Product median</th><td>3.34</td><td>5.63</td><td>0.150</td></tr>
+              <tr><th scope="row" data-i18n="duration-linear">Quantity-aware linear model</th><td>3.14</td><td>4.63</td><td>0.426</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="table-scroll">
+            <table data-duration-dataset="stress">
+              <caption data-i18n="duration-stress">Stress dataset (480)</caption>
+              <thead><tr><th scope="col" data-i18n="duration-model">Model</th><th scope="col" data-i18n="duration-mae">MAE (hours)</th><th scope="col" data-i18n="duration-rmse">RMSE (hours)</th><th scope="col" data-i18n="duration-r2">R²</th></tr></thead>
+              <tbody>
+              <tr><th scope="row" data-i18n="duration-label">Decision Tree V3</th><td>15.53</td><td>18.90</td><td>−1.007</td></tr>
+              <tr><th scope="row" data-i18n="duration-median">Product median</th><td>16.96</td><td>21.06</td><td>−1.493</td></tr>
+              <tr><th scope="row" data-i18n="duration-linear">Quantity-aware linear model</th><td>15.52</td><td>18.95</td><td>−1.018</td></tr>
+              </tbody>
+            </table>
+          </div>
+          </div>
+          <p data-i18n="duration-definitions">MAE averages absolute errors. RMSE gives larger errors more weight. Both measure error in hours. R² describes fit relative to a constant mean prediction, and a negative value indicates worse fit than that reference.</p>
+        </details>
+        <p class="note" data-i18n="duration-conclusion">On all held-out records, the linear model had slightly lower MAE. Decision Tree V3 had lower RMSE and higher R² than the linear model. The separate stress set substantially worsened all models’ results. Forecast accuracy for real batches remains unverified.</p>
+        <div class="evidence-grid">
+          <figure class="evidence-card full-capture">
+        <a href="../../assets/images/dbfm/duration-supported.webp" data-preview="Supported product · Barrier Cream 50g" data-i18n-data-preview="duration-supported-title" data-alt="Local production form showing a synthetic 9.5-hour estimate for 79 pieces of fictional Barrier Cream 50g" data-i18n-data-alt="duration-supported-alt" data-enlarge-label="Enlarge" data-i18n-data-enlarge-label="enlarge" aria-label="Enlarge the supported duration example" data-i18n-aria-label="duration-supported-open">
+          <img src="../../assets/images/dbfm/duration-supported-preview.webp" width="900" height="563" loading="lazy" decoding="async" alt="Local production form showing a synthetic 9.5-hour estimate for 79 pieces of fictional Barrier Cream 50g" data-i18n-alt="duration-supported-alt">
+        </a>
+        <figcaption><strong data-i18n="duration-supported-title">Supported product · Barrier Cream 50g</strong><p data-i18n="duration-supported-caption">A supported whole-piece quantity returns an advisory estimate. The screen explicitly labels the result as synthetic.</p></figcaption>
+      </figure>
+          <figure class="evidence-card full-capture">
+        <a href="../../assets/images/dbfm/duration-withheld.webp" data-preview="Estimate withheld · Recovery Mask 75ml" data-i18n-data-preview="duration-withheld-title" data-alt="Local production form with an unsupported-product message and no duration estimate for Recovery Mask 75ml" data-i18n-data-alt="duration-withheld-alt" data-enlarge-label="Enlarge" data-i18n-data-enlarge-label="enlarge" aria-label="Enlarge the example with no estimate" data-i18n-aria-label="duration-withheld-open">
+          <img src="../../assets/images/dbfm/duration-withheld-preview.webp" width="900" height="563" loading="lazy" decoding="async" alt="Local production form with an unsupported-product message and no duration estimate for Recovery Mask 75ml" data-i18n-alt="duration-withheld-alt">
+        </a>
+        <figcaption><strong data-i18n="duration-withheld-title">Estimate withheld · Recovery Mask 75ml</strong><p data-i18n="duration-withheld-caption">Recovery Mask 75ml recorded 8.76 hours of held-out MAE, above the predefined 8-hour limit. The form withholds its estimate.</p></figcaption>
+      </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section shell" id="testing" aria-labelledby="testing-title">
+      <header class="section-heading reveal">
+        <div><p class="eyebrow" data-i18n="testing-date">5 December 2026 · Local PHPUnit regression</p><h2 id="testing-title" data-i18n="testing-heading">Software testing and database reliability</h2></div>
+      </header>
+      <dl class="case-stats paired-stats">
+        <div><dt data-i18n="phpunit-tests-passed">PHPUnit tests passed</dt><dd>447</dd></div>
+        <div><dt data-i18n="assertions">Assertions</dt><dd>3,646</dd></div>
+      </dl>
+      <p class="line-length" data-i18n="testing-sqlite">The isolated SQLite in-memory run recorded zero failures, errors and skipped tests. Its 137 unit tests accounted for 670 assertions and its 310 feature tests for 2,976 assertions.</p>
+      <h3 class="flow-title" data-i18n="testing-other-title">Separate verification runs</h3>
+      <dl class="evidence-timeline">
+        <div><dt data-i18n="testing-node-date">5 December · Targeted Node regression</dt><dd data-i18n="testing-node-result">Eight targeted checks passed, covering browser inference, unsupported inputs and Playwright isolation rules.</dd></div>
+        <div><dt data-i18n="testing-frontend-date">4 December · Frontend verification</dt><dd data-i18n="testing-frontend-result">22 frontend checks passed. A separate parity check found exact JavaScript inference agreement across 1,438 approved input combinations.</dd></div>
+        <div><dt data-i18n="testing-browser-date">3 December · Chrome and Playwright</dt><dd data-i18n="testing-browser-result">Two separate 14-step workflows passed, one on isolated MySQL and one on isolated SQLite. Each followed a fictional order across Staff, Finance and Admin, from demand and approvals through receiving, production and financial reporting.</dd></div>
+        <div><dt data-i18n="testing-mysql-date">3 December · Concurrent MySQL transactions</dt><dd data-i18n="testing-mysql-result">MySQL 8.0.30 with InnoDB and independent connections recorded 22 successful iterations across eight scenario types, with 244 assertions including three run checks.</dd></div>
+      </dl>
+      <details class="simple-details">
+        <summary data-i18n="testing-contention-title">What the MySQL contention tests covered</summary>
+        <p data-i18n="testing-contention-body">Competing production creation and output updates, creation against output or an order edit, completion against output, multi-item contention, forced rollback and Current Scheduling/GA quantity reconciliation. The checks establish behavior under those conditions. Production throughput, arbitrary conflicts, freedom from deadlocks and code coverage remain unverified by these counts.</p>
+      </details>
+      <details class="simple-details historical-qa">
+        <summary data-i18n="testing-history">Historical November verification</summary>
+        <p data-i18n="testing-history-note">The 24–25 November runs recorded 430 PHPUnit passes, 3,448 assertions and one 12-step Playwright workflow on isolated SQLite.</p>
+        <figure class="evidence-card">
+              <a href="../../assets/images/dbfm/testing.png" data-preview="Recorded test summary" data-enlarge-label="Enlarge" data-i18n-data-enlarge-label="enlarge" data-alt="Recorded test figures for PHPUnit and Playwright on isolated SQLite fixtures, also given in the text above." aria-label="Enlarge Recorded test summary" data-i18n-data-preview="recorded-test-summary" data-i18n-data-alt="recorded-test-figures-for-phpunit-and-playwright" data-i18n-aria-label="enlarge-recorded-test-summary">
+                <img src="../../assets/images/dbfm/testing-preview.webp" width="680" height="328" loading="lazy" decoding="async" alt="Recorded test figures for PHPUnit and Playwright on isolated SQLite fixtures, also given in the text above." data-i18n-alt="recorded-test-figures-for-phpunit-and-playwright">
+              </a>
+              <figcaption><strong data-i18n="recorded-test-summary">Recorded test summary</strong><p data-i18n="summary-of-the-24-25-november-2026">Summary of the 24–25 November 2026 DBFM runs.</p></figcaption>
+            </figure>
+      </details>
+    </section>
+
+    <section class="section section-tint" id="deployment" aria-labelledby="deployment-title">
+      <div class="shell">
+        <header class="section-heading reveal">
+          <div><p class="eyebrow" data-i18n="cloud-date">4 December 2026 · Historical private deployment</p><h2 id="deployment-title" data-i18n="cloud-heading">Private Microsoft Azure pilot</h2></div>
+        </header>
+        <div class="architecture-grid">
+          <div class="evidence-copy">
+            <p data-i18n="cloud-intro">I verified a separately patched Laravel release in a private Azure Linux VM pilot on Ubuntu 24.04.5 LTS. Nginx served the application through PHP-FPM, MySQL used a fictional database, and the server-side PHP GA worker ran through the deployed flow.</p>
+            <h3 data-i18n="cloud-release">Release and data verification</h3>
+            <p data-i18n="cloud-body">The pilot verified backup and restoration of the fictional database, a release-specific dependency audit and regression checks before private browser testing. Its duration model predates the current local Decision Tree V3.</p>
+          </div>
+          <ol class="architecture-flow reveal">
+            <li>Microsoft Azure Linux VM · Ubuntu 24.04.5 LTS</li>
+            <li>Nginx → PHP-FPM → Laravel</li>
+            <li data-i18n="cloud-runtime-worker">MySQL and PHP CLI GA worker</li>
+          </ol>
+        </div>
+        <p class="note" data-i18n="cloud-scope">The VM was reportedly deallocated and its current availability has not been checked. This public static case study documents a past technical pilot. It does not provide public access to the application.</p>
+      </div>
+    </section>
+    <section class="section shell" id="limitations" aria-labelledby="limitations-title">
+      <header class="section-heading reveal">
+        <div><h2 id="limitations-title" data-i18n="limits-heading">Research limits and next evaluation</h2></div>
+      </header>
+      <ul class="workflow-steps line-length">
+        <li data-i18n="limits-scheduling">Scheduling models shared daily capacity and due dates. It omits shifts, changeovers, staffing, parallel equipment and material availability. Exhaustive optima apply only to the four synthetic cases examined.</li>
+        <li data-i18n="limits-model">Real batch durations and larger workloads need independent evaluation. The synthetic stress results show how sensitive estimates are when production slows or waits increase.</li>
+        <li data-i18n="limits-readiness">The evidence covers a local academic implementation and an earlier private pilot. Factory productivity, commercial readiness and a completed user study remain unverified.</li>
+      </ul>
     </section>
   </main>
 

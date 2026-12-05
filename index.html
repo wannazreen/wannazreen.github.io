@@ -18,8 +18,8 @@
   <meta name="twitter:card" content="summary">
   <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
   <script src="assets/js/theme.js"></script>
-  <link rel="stylesheet" href="assets/css/site.css?v=9.1">
-  <script src="assets/js/i18n.js?v=9.2" defer></script>
+  <link rel="stylesheet" href="assets/css/site.css?v=9.3">
+  <script src="assets/js/i18n.js?v=9.3" defer></script>
   <script src="assets/js/site.js" defer></script>
   <script src="assets/js/ambient.js?v=9.1" defer></script>
   <script type="application/ld+json">
@@ -119,15 +119,19 @@
       <div class="projects">
         <article class="flagship" id="dbfm" data-category="web ai">
           <div class="flagship-copy">
-            <p class="eyebrow" data-i18n="final-year-project-in-progress">Final year project · In progress</p>
+            <p class="eyebrow" data-i18n="flagship-status">Core implementation developed · Academic evaluation ongoing</p>
             <h3 lang="en">Digitalized Bookkeeping and Finance Management</h3>
-            <p data-i18n="a-role-based-laravel-application-that-connects">A role-based Laravel application that connects orders, purchasing, inventory, production and financial reporting. I built a Genetic Algorithm scheduler and a What-If preview for comparing production plans.</p>
-            <ul class="tags" aria-label="Key technologies" data-i18n-aria-label="key-technologies"><li>PHP</li><li>Laravel</li><li>MySQL</li><li data-i18n="genetic-algorithm">Genetic Algorithm</li></ul>
+            <p data-i18n="flagship-description">I built DBFM to coordinate OEM cosmetics manufacturing operations, including customer orders, purchasing, inventory, production and financial reporting.</p>
+            <p data-i18n="flagship-features">The system uses database transaction controls, Genetic Algorithm production scheduling and a Decision Tree model to estimate production duration.</p>
+            <p class="meta" data-i18n="flagship-verification">Automated software tests exercised the system’s functions, and an earlier release also went through a private Microsoft Azure pilot.</p>
+            <ul class="tags" aria-label="Key technologies" data-i18n-aria-label="key-technologies"><li>PHP</li><li>Laravel</li><li>MySQL</li><li data-i18n="genetic-algorithm">Genetic Algorithm</li><li data-i18n="decision-tree">Decision Tree</li></ul>
             <a class="button button-accent" href="projects/dbfm/" data-i18n="read-the-dbfm-case-study">Read the DBFM case study</a>
           </div>
           <figure class="flagship-visual">
-            <img src="assets/images/dbfm/scheduling-comparison-preview.webp" width="720" height="500" loading="lazy" decoding="async" alt="DBFM scheduling interface comparing current scheduling with the Genetic Algorithm on fictional orders" data-i18n-alt="dbfm-scheduling-interface-comparing-current-scheduling-with">
-            <figcaption data-i18n="dbfm-scheduling-preview-fictional-orders">DBFM scheduling preview · Fictional orders</figcaption>
+            <a href="projects/dbfm/#scheduling" aria-label="From Current Scheduling to Plan Production" data-i18n-aria-label="planning-prefill-title">
+              <img src="assets/images/dbfm/production-prefill-preview.webp" width="900" height="625" loading="lazy" decoding="async" alt="Prefilled Staff production form for a fictional Moisture Essence 30ml order with 142 pieces and a 10.1-hour duration estimate" data-i18n-alt="planning-prefill-alt">
+            </a>
+            <figcaption data-i18n="planning-prefill-caption">Current local capture. A fictional Moisture Essence 30ml order prefilled 142 pieces and showed a 10.1-hour estimate. The form was left unsubmitted.</figcaption>
           </figure>
         </article>
 
@@ -183,7 +187,7 @@
           <div class="skills">
             <h3 data-i18n="technologies-in-context">Technologies in context</h3>
             <dl class="skill-list">
-              <div><dt><a href="#dbfm"><svg aria-hidden="true"><use href="assets/icons/symbols.svg#prototype"></use></svg>DBFM</a></dt><dd data-i18n="php-laravel-mysql-sql-blade-bootstrap-and">PHP, Laravel, MySQL, SQL, Blade, Bootstrap and JavaScript. PHPUnit and Playwright evidence uses SQLite fixtures.</dd></div>
+              <div><dt><a href="#dbfm"><svg aria-hidden="true"><use href="assets/icons/symbols.svg#prototype"></use></svg>DBFM</a></dt><dd data-i18n="flagship-skills">PHP, Laravel, MySQL, SQL, Blade, Bootstrap and JavaScript. I trained the duration model in Python and verified its browser-side inference. I tested concurrent MySQL transactions and verified a private Microsoft Azure pilot.</dd></div>
               <div><dt><a href="#event-project"><svg aria-hidden="true"><use href="assets/icons/symbols.svg#calendar"></use></svg><span data-i18n="event-management">Event Management</span></a></dt><dd data-i18n="php-mysql-mysqli-html-css-javascript-bootstrap">PHP, MySQL, MySQLi, HTML, CSS, JavaScript, Bootstrap and FullCalendar.</dd></div>
               <div><dt><a href="#ai-project"><svg aria-hidden="true"><use href="assets/icons/symbols.svg#schedule"></use></svg><span data-i18n="tv-scheduling">TV Scheduling</span></a></dt><dd data-i18n="python-streamlit-and-genetic-algorithms">Python, Streamlit and Genetic Algorithms.</dd></div>
               <div><dt><a href="#intruder-project"><svg aria-hidden="true"><use href="assets/icons/symbols.svg#sensor"></use></svg>Smart Intruder Detector</a></dt><dd data-i18n="esp32-arduino-ide-pir-and-hc-sr04">ESP32, Arduino IDE, PIR and HC-SR04 sensors, and Blynk.</dd></div>

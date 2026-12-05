@@ -120,13 +120,53 @@ tbody tr:last-child { background: var(--accent-soft); }
 .interpretation-grid h3 { margin-bottom: .6rem; }
 .interpretation-grid p + h3 { margin-top: 1rem; }
 .original-links { display: flex; flex-wrap: wrap; gap: .5rem 1.4rem; padding-left: 1.15rem; }
+.case-status { margin-top: .7rem; color: var(--hero-muted); font-weight: 700; }
+.role-cards { margin-top: 1.15rem; }
+.workflow-steps { display: grid; gap: .5rem; margin-block: .7rem; padding-inline-start: 1.6rem; color: var(--muted); }
+.workflow-steps li::marker { color: var(--accent); font-weight: 700; }
+.evidence-block { margin-top: 1.4rem; }
+.advisory-branches { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem; margin-block: .7rem; }
+.advisory-branches p { border-inline-start: .2rem solid var(--accent); padding: .75rem; background: var(--glass); }
+.schema-stats { grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); }
+.paired-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.planning-feature { margin-bottom: 1.2rem; }
+.planning-feature p, .evidence-copy p + h3, .evidence-copy h3 + p, .simple-details p + p { margin-top: .65rem; }
+.evidence-grid .full-capture img { aspect-ratio: auto; }
+.timing-table { max-width: 43rem; }
+.timing-table tbody tr:last-child, .duration-tables tbody tr:last-child { background: transparent; }
+.duration-tables tbody tr:first-child { background: var(--accent-soft); }
+.duration-tables .table-grid { margin-bottom: .7rem; }
+.duration-chart .chart-controls { max-width: 100%; }
+.duration-chart .chart-controls select { inline-size: 100%; min-inline-size: 0; }
+.duration-chart .chart-row { grid-template-columns: minmax(7rem, 10rem) minmax(0, 1fr) 3.7rem; }
+.duration-chart .chart-track { position: relative; }
+.duration-chart .chart-bar { position: absolute; inset-inline-start: var(--bar-start); width: var(--bar-width); transform: none; }
+.duration-chart.signed-scale .chart-track::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: var(--zero);
+  width: 1px;
+  background: var(--ink);
+}
+.duration-value { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+.duration-ticks { position: relative; min-height: 1.3rem; color: var(--muted); font-size: .8rem; font-variant-numeric: tabular-nums; }
+.duration-ticks span { position: absolute; inset-inline-start: var(--tick); translate: -50% 0; white-space: nowrap; }
+.duration-ticks span:first-child { translate: 0 0; }
+.duration-ticks span:last-child { translate: -100% 0; }
+.evidence-timeline { margin-block: .65rem 1rem; }
+.evidence-timeline > div { display: grid; grid-template-columns: minmax(10rem, 1fr) minmax(0, 2fr); gap: .4rem 1rem; padding-block: .75rem; border-bottom: 1px solid var(--line); }
+.evidence-timeline dt { font-weight: 700; }
+.historical-qa .evidence-card { max-width: 36rem; margin-top: .7rem; }
 @media (max-width: 800px) {
   .workflow, .evidence-grid-three { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 640px) {
   .case-hero-grid, .architecture-grid, .interpretation-grid, .table-grid { grid-template-columns: 1fr; gap: 1rem; }
+  .advisory-branches, .evidence-timeline > div { grid-template-columns: 1fr; }
   .case-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .chart-row { grid-template-columns: minmax(6.5rem, .8fr) minmax(0, 1fr) 1.7rem; gap: .35rem; font-size: .87rem; }
+  .duration-chart .chart-row { grid-template-columns: minmax(6rem, .78fr) minmax(0, 1fr) 3.2rem; }
   .chart-scale { padding-left: 0; }
 }
 @media (max-width: 450px) {
@@ -134,12 +174,14 @@ tbody tr:last-child { background: var(--accent-soft); }
   .case-stats { grid-template-columns: 1fr; gap: .45rem; }
   .case-stats div { flex-direction: row-reverse; justify-content: flex-end; align-items: baseline; gap: .65rem; }
   .chart-controls { display: grid; width: 100%; }
+  .duration-chart .chart-controls { grid-template-columns: minmax(0, 1fr); }
   th, td { padding-inline: .28rem; }
   thead th, tbody th { font-size: .8rem; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .chart-bar { transition: transform 350ms var(--ease); }
+  .duration-chart .chart-bar { transition: width var(--fast) var(--ease), inset-inline-start var(--fast) var(--ease); }
   .benchmark-chart.is-visible .chart-row {
     animation: enter-content 650ms var(--ease) backwards;
     animation-delay: calc(var(--row-order, 0) * 55ms);
