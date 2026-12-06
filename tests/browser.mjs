@@ -188,11 +188,14 @@ async function interactions() {
   assert.equal(await page.locator(':focus').getAttribute('id'), 'main');
 
   const filterGroup = page.getByRole('group', { name: 'Filter projects' });
-  for (const [category, expected] of [['Web', 2], ['AI', 2], ['IoT', 1], ['All', 4]]) {
+  for (const [category, expected] of [['Web', 2], ['AI', 3], ['AI Automation', 1], ['IoT', 1], ['All', 5]]) {
     await filterGroup.getByRole('button', { name: category, exact: true }).press('Enter');
     assert.equal(await page.locator('[data-category]:visible').count(), expected);
     assert.equal(await filterGroup.getByRole('button', { name: category, exact: true }).getAttribute('aria-pressed'), 'true');
   }
+  await filterGroup.getByRole('button', { name: 'IoT' }).click();
+  await page.locator('.training a[href="#lipintar-project"]').click();
+  assert.equal(await page.locator('#lipintar-project').isVisible(), true);
   await filterGroup.getByRole('button', { name: 'IoT' }).click();
   await page.locator('.skill-list a[href="#dbfm"]').click();
   assert.equal(await page.locator('#dbfm').isVisible(), true);
@@ -313,7 +316,7 @@ async function interactions() {
   const fallbackPage = await fallback.newPage({ viewport: { width: 390, height: 844 } });
   await fallbackPage.goto(base);
   assert.equal(await fallbackPage.getByRole('navigation', { name: 'Main navigation' }).isVisible(), true);
-  assert.equal(await fallbackPage.locator('[data-category]:visible').count(), 4);
+  assert.equal(await fallbackPage.locator('[data-category]:visible').count(), 5);
   await fallbackPage.goto(base + casePath);
   assert.equal(await fallbackPage.locator('.benchmark-tables').getAttribute('open'), '');
   assert.equal(await fallbackPage.locator('table[data-scenario]').count(), 4);
@@ -367,7 +370,7 @@ async function motion() {
     }
   });
   assert.equal(await page.locator('[data-filter][aria-pressed="true"]').getAttribute('data-filter'), 'all');
-  assert.equal(await page.locator('[data-category]:visible').count(), 4);
+  assert.equal(await page.locator('[data-category]:visible').count(), 5);
   await page.getByRole('button', { name: 'IoT', exact: true }).click();
   await page.waitForFunction(() => document.querySelectorAll('[data-category]:not([hidden])').length === 1);
 

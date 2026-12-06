@@ -140,8 +140,8 @@
         setFilter('all');
       }
     }
-    document.querySelector('.skill-list')?.addEventListener('click', event => {
-      const link = event.target.closest('a');
+    document.addEventListener('click', event => {
+      const link = event.target.closest('a[href^="#"]');
       if (link) showLinkedProject(link.hash);
     });
     window.addEventListener('hashchange', () => {

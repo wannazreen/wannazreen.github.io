@@ -567,6 +567,27 @@ html[lang="ms-MY"] .language-toggle svg { transform: rotate(-15deg); }
 .project-card:has(.photo-evidence) .tags { margin-top: 0; }
 .projects:has(.photo-evidence) #ai-project { align-self: start; }
 .training .photo-evidence { max-width: 30rem; }
+.lipintar-card {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1rem, 2.2vw, 1.75rem);
+}
+.lipintar-copy h3 { font-size: clamp(1.35rem, 2.7vw, 2.25rem); margin-block: .3rem .55rem; }
+.lipintar-copy > p + p { margin-top: .65rem; }
+.lipintar-card .lipintar-copy .tags { margin-block: .85rem 0; padding: 0; }
+.lipintar-card .photo-evidence { width: 100%; margin: 0; }
+.lipintar-actions { margin-block: 1.05rem .4rem; }
+.lipintar-actions .text-link { align-self: center; margin: 0; padding: .5rem .25rem; }
+.lipintar-architecture { grid-column: 1 / -1; margin-top: 0; }
+.lipintar-architecture dl { display: grid; grid-template-columns: minmax(0, 1fr); gap: .8rem 1.25rem; }
+.lipintar-architecture dt { font-weight: 700; }
+.lipintar-architecture dd { margin-top: .2rem; color: var(--muted); }
+@media (min-width: 761px) {
+  .lipintar-card { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); }
+  .lipintar-architecture dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 .award-with-photo { align-items: flex-start; }
 .award-with-photo > svg { flex-shrink: 0; }
 .award-with-photo > div { flex: 1; min-width: 0; }
