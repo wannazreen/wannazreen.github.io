@@ -244,36 +244,130 @@
     const title = preview.querySelector('#preview-title');
     const content = preview.querySelector('.preview-content');
     const original = preview.querySelector('.preview-original');
+    const details = preview.querySelector('.photo-details');
+    const controls = preview.querySelector('.photo-controls');
+    const thumbnails = preview.querySelector('.photo-thumbnails');
+    const caption = preview.querySelector('.photo-caption');
+    const counter = preview.querySelector('.photo-count');
     let trigger;
+    let photos = [];
+    let currentPhoto = 0;
+    let swipeStart;
 
     const unavailable = () => text('preview-unavailable', 'The preview is unavailable. Use the original file link.');
-    document.addEventListener('portfolio:languagechange', () => {
-      if (!preview.open || !trigger) return;
+    const activeLink = () => photos[currentPhoto] ?? trigger;
+    const photoCaption = link => document.getElementById(link.getAttribute('aria-describedby'))?.textContent ?? link.textContent.trim();
+    const imageAlt = link => link.dataset.alt ?? link.querySelector('img')?.alt ?? '';
+    const photoCount = (index, total) => text('photo-count', 'Photo {current} of {total}')
+      .replace('{current}', index + 1).replace('{total}', total);
+
+    function syncPreviewLabels() {
+      const link = activeLink();
       title.textContent = trigger.dataset.preview;
       const image = content.querySelector('img');
-      if (image) image.alt = trigger.dataset.alt;
-      else content.textContent = unavailable();
-    });
-
-    document.addEventListener('click', event => {
-      const link = event.target.closest('a[data-preview]');
-      if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      const image = new Image();
-      image.alt = link.dataset.alt;
-      image.addEventListener('error', () => {
-        if (content.contains(image)) content.textContent = unavailable();
+      if (image) image.alt = imageAlt(link);
+      else content.firstElementChild.textContent = unavailable();
+      if (!photos.length) return;
+      caption.textContent = photoCaption(link);
+      counter.textContent = photoCount(currentPhoto, photos.length);
+      original.textContent = text('open-enlarged-photo', 'Open enlarged photo in a new tab');
+      [...thumbnails.children].forEach((button, index) => {
+        button.setAttribute('aria-label', `${photoCount(index, photos.length)} · ${photoCaption(photos[index])}`);
+        if (index === currentPhoto) button.setAttribute('aria-current', 'true');
+        else button.removeAttribute('aria-current');
       });
+    }
+
+    function showPreviewImage() {
+      const link = activeLink();
+      const image = new Image();
+      image.decoding = 'async';
+      if (photos.length) image.addEventListener('load', () => image.classList.add('is-loaded'), { once: true });
+      image.addEventListener('error', () => {
+        if (!content.contains(image)) return;
+        const message = document.createElement('p');
+        message.setAttribute('role', 'status');
+        message.textContent = unavailable();
+        content.replaceChildren(message);
+      }, { once: true });
       image.src = link.href;
-      trigger = link;
-      title.textContent = link.dataset.preview;
       original.href = link.href;
       original.target = '_blank';
       original.rel = 'noopener';
       content.replaceChildren(image);
+      syncPreviewLabels();
+    }
+
+    function selectPhoto(index) {
+      if (photos.length < 2) return;
+      const next = (index + photos.length) % photos.length;
+      if (next === currentPhoto) return;
+      currentPhoto = next;
+      showPreviewImage();
+    }
+
+    function openPhotos(link) {
+      photos = link.matches('[data-photo]') ? [...link.closest('.photo-evidence').querySelectorAll('a[data-photo]')] : [];
+      currentPhoto = 0;
+      preview.classList.toggle('is-photo-preview', photos.length > 0);
+      preview.classList.toggle('has-portrait-photo', link.hasAttribute('data-photo-portrait'));
+      details.hidden = !photos.length;
+      controls.hidden = photos.length < 2;
+      thumbnails.replaceChildren(...(photos.length < 2 ? [] : photos.map((photo, index) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'photo-thumb';
+        const thumb = new Image(52, 44);
+        thumb.alt = '';
+        thumb.decoding = 'async';
+        thumb.src = photo.dataset.thumb ?? photo.querySelector('img').src;
+        button.append(thumb);
+        button.addEventListener('click', () => selectPhoto(index));
+        return button;
+      })));
+      if (!photos.length) original.textContent = text('open-original-in-a-new-tab', 'Open original in a new tab');
+    }
+
+    if (details) {
+      root.classList.add('has-photo-preview');
+      for (const button of controls.querySelectorAll('[data-photo-step]')) {
+        button.addEventListener('click', () => selectPhoto(currentPhoto + Number(button.dataset.photoStep)));
+      }
+      preview.addEventListener('keydown', event => {
+        if (photos.length < 2 || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+        const direction = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
+        if (!direction) return;
+        event.preventDefault();
+        selectPhoto(currentPhoto + direction);
+      });
+      content.addEventListener('touchstart', event => {
+        swipeStart = photos.length > 1 && event.touches.length === 1 ? event.touches[0] : null;
+      }, { passive: true });
+      content.addEventListener('touchend', event => {
+        if (!swipeStart) return;
+        const end = event.changedTouches[0];
+        const x = end.clientX - swipeStart.clientX;
+        const y = end.clientY - swipeStart.clientY;
+        swipeStart = null;
+        if (Math.abs(x) >= 55 && Math.abs(x) > Math.abs(y) * 1.4) selectPhoto(currentPhoto + (x < 0 ? 1 : -1));
+      }, { passive: true });
+      content.addEventListener('touchcancel', () => { swipeStart = null; });
+    }
+
+    document.addEventListener('portfolio:languagechange', () => {
+      if (preview.open && trigger) syncPreviewLabels();
+    });
+    document.addEventListener('click', event => {
+      const link = event.target.closest('a[data-preview]');
+      if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      trigger = link;
+      if (details) openPhotos(link);
+      showPreviewImage();
       preview.showModal();
       event.preventDefault();
     });
     preview.addEventListener('close', () => {
+      swipeStart = null;
       trigger?.focus({ preventScroll: true });
     });
   }
