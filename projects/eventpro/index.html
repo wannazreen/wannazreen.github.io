@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="eventpro-title-meta">EventPro Technical Case Study | Wan Muhammad Nazreen</title>
+  <meta name="description" content="EventPro academic case study covering role-based bookings, vendor coordination, subscription limits and 20 report-documented functional tests." data-i18n-content="eventpro-description-meta">
+  <meta name="theme-color" content="#102b2b">
+  <link rel="canonical" href="https://wannazreen.github.io/projects/eventpro/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="EventPro Technical Case Study | Wan Muhammad Nazreen" data-i18n-content="eventpro-title-meta">
+  <meta property="og:description" content="EventPro academic case study covering role-based bookings, vendor coordination, subscription limits and 20 report-documented functional tests." data-i18n-content="eventpro-description-meta">
+  <meta property="og:url" content="https://wannazreen.github.io/projects/eventpro/">
+  <meta property="og:image" content="https://wannazreen.github.io/assets/images/eventpro/customer-booking.webp">
+  <meta property="og:image:width" content="1005">
+  <meta property="og:image:height" content="598">
+  <meta property="og:image:alt" content="Date selection and an availability check before the customer submits a booking." data-i18n-content="eventpro-customer-booking-alt">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+  <script src="../../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="../../assets/css/site.css?v=9.5">
+  <link rel="stylesheet" href="../../assets/css/case-study.css?v=9.3">
+  <link rel="stylesheet" href="../../assets/css/eventpro.css">
+  <script src="../../assets/js/i18n.js?v=9.6" defer></script>
+  <script src="../../assets/js/site.js?v=9.5" defer></script>
+  <script src="../../assets/js/ambient.js?v=9.1" defer></script>
+</head>
+<body class="case-page eventpro-page">
+  <div class="ambient" aria-hidden="true"><div class="ambient-spotlight"></div></div>
+  <a class="skip-link" href="#main" data-i18n="skip-to-content">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="../../"><span class="brand-mark" aria-hidden="true">WN<span>.</span></span> Wan Nazreen</a>
+      <nav class="main-nav" id="navigation" aria-label="Main navigation" data-i18n-aria-label="main-navigation">
+        <a href="../../#projects" data-i18n="projects">Projects</a>
+        <a href="../../#credentials" data-i18n="credentials">Credentials</a>
+        <a href="../../#contact" data-i18n="contact">Contact</a>
+      </nav>
+      <div class="header-controls">
+        <button type="button" class="icon-button language-toggle" aria-label="EN, switch to Bahasa Melayu" data-i18n-aria-label="switch-language" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><ellipse cx="12" cy="12" rx="4" ry="9"></ellipse><path d="M3 12h18"></path></svg>
+          <span data-i18n="language-code">EN</span>
+        </button>
+        <button type="button" class="icon-button theme-toggle" aria-label="Switch to dark theme" hidden data-i18n-aria-label="theme-dark">
+          <svg class="moon" aria-hidden="true"><use href="../../assets/icons/symbols.svg#moon"></use></svg>
+          <svg class="sun" aria-hidden="true"><use href="../../assets/icons/symbols.svg#sun"></use></svg>
+        </button>
+        <button type="button" class="icon-button menu-toggle" aria-expanded="false" aria-controls="navigation" aria-label="Open navigation" hidden data-i18n-aria-label="menu-open">
+          <svg aria-hidden="true"><use href="../../assets/icons/symbols.svg#menu"></use></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="case-hero hero" id="overview" aria-labelledby="eventpro-title">
+      <div class="shell case-hero-inner">
+        <a class="breadcrumb" href="../../#projects" data-i18n="academic-projects">Academic projects</a>
+        <div class="case-hero-grid">
+          <div>
+            <p class="eyebrow" data-i18n="eventpro-period">Academic group project · April–July 2026</p>
+            <h1 id="eventpro-title">EventPro</h1>
+            <p class="eventpro-subtitle" data-i18n="eventpro-title">SaaS Event Management and Booking System</p>
+            <p class="hero-intro" data-i18n="eventpro-intro">The team built EventPro for its capstone to bring event packages, available booking dates, vendor services, booking requests and payment proof into one place. It uses a Software as a Service (SaaS) model, where companies access the software through subscription plans. Customers, vendors and administrators have separate workspaces.</p>
+          </div>
+          <nav class="case-nav" aria-label="Case study contents" data-i18n-aria-label="case-study-contents">
+            <a href="#contribution" data-i18n="eventpro-nav-context">Project and contribution</a>
+            <a href="#system" data-i18n="eventpro-nav-system">Workflows and architecture</a>
+            <a href="#evidence" data-i18n="eventpro-nav-evidence">Application screenshots</a>
+            <a href="#testing" data-i18n="eventpro-nav-testing">Functional tests</a>
+            <a href="#limitations" data-i18n="case-nav-limits">Limitations</a>
+          </nav>
+        </div>
+        <ul class="tags" aria-label="Technology stack" data-i18n-aria-label="technology-stack"><li>PHP</li><li>MySQL</li><li>MySQLi</li><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Bootstrap</li><li>FullCalendar</li></ul>
+      </div>
+    </section>
+
+    <section class="section shell" id="contribution" aria-labelledby="contribution-title">
+      <header class="section-heading reveal"><div><h2 id="contribution-title" data-i18n="eventpro-context-heading">Booking records and team responsibilities</h2></div></header>
+      <div class="architecture-grid eventpro-context">
+        <div class="eventpro-copy">
+          <p class="line-length" data-i18n="eventpro-context">The team interviewed staff at an event venue, examined handwritten booking forms and compared existing booking services. Calls, messages and paper records made it harder to check dates, track payments and coordinate with customers and vendors. Disconnected records also increased the risk of overlapping reservations.</p>
+          <p class="line-length" data-i18n="eventpro-objective">The project aimed to bring these tasks together in one system. The report documents the workflows and their functional test results. It gives no quantitative measurements for cost savings or the frequency of booking conflicts.</p>
+          <h3 class="flow-title" data-i18n="eventpro-contribution-heading">My contribution</h3>
+          <p class="line-length" data-i18n="eventpro-contribution">I designed workflows for administrators, customers and vendors and helped set up the initial system structure. I also developed the login and user registration interfaces, implemented parts of the admin dashboard and improved the system’s interface design.</p>
+          <p class="line-length" data-i18n="eventpro-contribution-teamwork">I helped identify and fix system errors and coordinate how the team divided its work.</p>
+          <p class="meta line-length" data-i18n="eventpro-assigned">The report assigns me the Software Engineer / Developer role, with responsibilities spanning authentication, bookings, vendor tasks, notifications and dashboards. These were the responsibilities of my assigned role within a team implementation.</p>
+        </div>
+        <figure class="evidence-card eventpro-exhibition">
+          <a href="../../assets/images/photography/eventpro-exhibition.webp" aria-label="Enlarge EventPro exhibition photograph" data-i18n-aria-label="eventpro-photo-open" data-preview="EventPro at the capstone exhibition" data-i18n-data-preview="eventpro-photo-title" data-alt="The EventPro team beside the project poster at the capstone exhibition." data-i18n-data-alt="eventpro-photo-alt" data-enlarge-label="Enlarge" data-i18n-data-enlarge-label="enlarge">
+            <img src="../../assets/images/photography/eventpro-exhibition-thumb.webp" width="900" height="647" loading="lazy" decoding="async" alt="The EventPro team beside the project poster at the capstone exhibition." data-i18n-alt="eventpro-photo-alt">
+          </a>
+          <figcaption><strong data-i18n="eventpro-photo-title">EventPro at the capstone exhibition</strong></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section section-tint" id="system" aria-labelledby="system-title">
+      <div class="shell">
+        <header class="section-heading reveal"><div><h2 id="system-title" data-i18n="eventpro-system-heading">From booking request to service delivery</h2></div></header>
+        <figure class="eventpro-flow" aria-labelledby="eventpro-workflow-caption">
+          <figcaption id="eventpro-workflow-caption" data-i18n="eventpro-diagram">Typical booking workflow by role</figcaption>
+          <ol class="workflow eventpro-handoff">
+            <li><strong data-i18n="eventpro-flow-customer">Customer requests a booking</strong><p data-i18n="eventpro-flow-customer-detail">Check date availability, choose an event package and add vendor services if needed. Submit the booking request and upload payment proof for review.</p></li>
+            <li><strong data-i18n="eventpro-flow-admin">Admin reviews the request</strong><p data-i18n="eventpro-flow-admin-detail">Approve or reject the booking, review payment proof and maintain the company calendar. Confirmed work becomes visible to the assigned vendor.</p></li>
+            <li><strong data-i18n="eventpro-flow-vendor">Vendor updates job progress</strong><p data-i18n="eventpro-flow-vendor-detail">View the assigned booking and schedule. Update the job as work progresses and mark it complete after delivery.</p></li>
+          </ol>
+        </figure>
+        <details class="simple-details">
+          <summary data-i18n="eventpro-modules-heading">Role-based modules</summary>
+          <dl class="eventpro-modules">
+            <div><dt data-i18n="eventpro-auth">Authentication</dt><dd data-i18n="eventpro-auth-detail">Customers and vendors register through separate forms. The report describes PHP password hashing and sign-in that directs users to the dashboard for their role.</dd></div>
+            <div><dt data-i18n="eventpro-customer">Customer</dt><dd data-i18n="eventpro-customer-detail">Browse event companies, categories and packages. Check availability, choose add-ons, submit requests and upload payment proof. Track booking and payment status, view the calendar and booking history, and manage profile details and notifications.</dd></div>
+            <div><dt data-i18n="eventpro-vendor">Vendor</dt><dd data-i18n="eventpro-vendor-detail">Manage service profiles and availability. View assigned bookings and schedules, update job progress and receive notifications in the application.</dd></div>
+            <div><dt data-i18n="eventpro-admin">Administrator</dt><dd data-i18n="eventpro-admin-detail">Manage the company profile, categories, packages and vendor selection. Review bookings, manage unavailable dates, verify payment proof and print receipts. Manage subscription plans and the associated usage restrictions.</dd></div>
+          </dl>
+        </details>
+        <h3 class="flow-title" data-i18n="eventpro-architecture-heading">Report-documented architecture</h3>
+        <p class="line-length" data-i18n="eventpro-architecture-detail">HTML, CSS, Bootstrap and JavaScript provide the web interface, with FullCalendar for scheduling. PHP handles application logic and uses MySQLi to access MySQL. The use-case and UML diagrams describe the relationships between roles, companies, packages, bookings and payments at the design level.</p>
+        <h3 class="flow-title" id="subscription-title" data-i18n="eventpro-subscriptions-heading">Company subscription plans</h3>
+        <p class="line-length" data-i18n="eventpro-subscriptions-detail">The project report describes Basic as a trial and Standard and Premium as proposed paid tiers. It covers plan comparison, upgrade and renewal requests, and usage limits. The allowances below follow the report’s subscription model.</p>
+        <section class="table-scroll eventpro-plans" tabindex="0" aria-labelledby="subscription-title">
+          <table aria-labelledby="subscription-title">
+            <thead><tr><th scope="col" data-i18n="eventpro-plan-limit">Allowance</th><th scope="col">Basic</th><th scope="col">Standard</th><th scope="col">Premium</th></tr></thead>
+            <tbody>
+              <tr><th scope="row" data-i18n="eventpro-plan-categories">Categories</th><td>1</td><td>2</td><td data-i18n="eventpro-plan-unlimited">Unlimited</td></tr>
+              <tr><th scope="row" data-i18n="eventpro-plan-packages">Packages per category</th><td>1</td><td>2</td><td data-i18n="eventpro-plan-unlimited">Unlimited</td></tr>
+              <tr><th scope="row" data-i18n="eventpro-plan-vendors">Vendors or services</th><td>2</td><td>5</td><td>15</td></tr>
+              <tr><th scope="row" data-i18n="eventpro-plan-addons">Add-ons per booking</th><td>1</td><td>3</td><td>5</td></tr>
+              <tr><th scope="row" data-i18n="eventpro-plan-bookings">Booking records</th><td>1</td><td>10</td><td data-i18n="eventpro-plan-unlimited">Unlimited</td></tr>
+            </tbody>
+          </table>
+        </section>
+        <p class="meta line-length eventpro-plan-note" data-i18n="eventpro-plan-test-scope">The per-booking add-on allowances come from the report’s subscription model. Historical Test 20 covered limits on categories, packages, vendors and bookings. Enforcement of add-on limits remains unverified by that test.</p>
+      </div>
+    </section>
+
+    <section class="section shell" id="evidence" aria-labelledby="evidence-title">
+      <header class="section-heading reveal"><div><h2 id="evidence-title" data-i18n="eventpro-evidence-heading">Screens from the capstone report</h2></div></header>
+      <p class="line-length" data-i18n="eventpro-evidence-intro">These team screenshots show the academic prototype. Account details, booking records and financial amounts were removed or cropped where needed. Open each image to inspect the interface.</p>
+      <div class="evidence-grid evidence-grid-three eventpro-captures">
+        <figure class="evidence-card">
+          <a href="../../assets/images/eventpro/admin-dashboard.webp" aria-label="Enlarge admin dashboard" data-i18n-aria-label="eventpro-admin-dashboard-open" data-preview="Admin dashboard" data-i18n-data-preview="eventpro-admin-dashboard-title" data-alt="Company tools for bookings, categories, payments and subscription status in the Standard workspace." data-i18n-data-alt="eventpro-admin-dashboard-alt" data-enlarge-label="Enlarge" data-i18n-data-enlarge-label="enlarge">
+            <img src="../../assets/images/eventpro/admin-dashboard-preview.webp" width="750" height="445" loading="lazy" decoding="async" alt="Company tools for bookings, categories, payments and subscription status in the Standard workspace." data-i18n-alt="eventpro-admin-dashboard-alt">
+          </a>
+          <figcaption><strong data-i18n="eventpro-admin-dashboard-title">Admin dashboard</strong><p data-i18n="eventpro-admin-dashboard-alt">Company tools for bookings, categories, payments and subscription status in the Standard workspace.</p></figcaption>
+        </figure>
+        <figure class="evidence-card">
+          <a href="../../assets/images/eventpro/customer-booking.webp" aria-label="Enlarge customer booking interface" data-i18n-aria-label="eventpro-customer-booking-open" data-preview="Customer booking interface" data-i18n-data-preview="eventpro-customer-booking-title" data-alt="Date selection and an availability check before the customer submits a booking." data-i18n-data-alt="eventpro-customer-booking-alt" data-enlarge-label="Enlarge" data-i18n-data-enlarge-label="enlarge">
+            <img src="../../assets/images/eventpro/customer-booking-preview.webp" width="750" height="446" loading="lazy" decoding="async" alt="Date selection and an availability check before the customer submits a booking." data-i18n-alt="eventpro-customer-booking-alt">
+          </a>
+          <figcaption><strong data-i18n="eventpro-customer-booking-title">Customer booking interface</strong><p data-i18n="eventpro-customer-booking-alt">Date selection and an availability check before the customer submits a booking.</p></figcaption>
+        </figure>
+        <figure class="evidence-card">
+          <a href="../../assets/images/eventpro/vendor-dashboard.webp" aria-label="Enlarge vendor jobs dashboard" data-i18n-aria-label="eventpro-vendor-dashboard-open" data-preview="Vendor jobs dashboard" data-i18n-data-preview="eventpro-vendor-dashboard-title" data-alt="The My Jobs workspace summarises assigned jobs and their progress." data-i18n-data-alt="eventpro-vendor-dashboard-alt" data-enlarge-label="Enlarge" data-i18n-data-enlarge-label="enlarge">
+            <img src="../../assets/images/eventpro/vendor-dashboard-preview.webp" width="750" height="161" loading="lazy" decoding="async" alt="The My Jobs workspace summarises assigned jobs and their progress." data-i18n-alt="eventpro-vendor-dashboard-alt">
+          </a>
+          <figcaption><strong data-i18n="eventpro-vendor-dashboard-title">Vendor jobs dashboard</strong><p data-i18n="eventpro-vendor-dashboard-alt">The My Jobs workspace summarises assigned jobs and their progress.</p></figcaption>
+        </figure>
+        <figure class="evidence-card">
+          <a href="../../assets/images/eventpro/booking-calendar.webp" aria-label="Enlarge admin booking calendar" data-i18n-aria-label="eventpro-booking-calendar-open" data-preview="Admin booking calendar" data-i18n-data-preview="eventpro-booking-calendar-title" data-alt="The calendar distinguishes closed dates and booking statuses." data-i18n-data-alt="eventpro-booking-calendar-alt" data-enlarge-label="Enlarge" data-i18n-data-enlarge-label="enlarge">
+            <img src="../../assets/images/eventpro/booking-calendar-preview.webp" width="750" height="445" loading="lazy" decoding="async" alt="The calendar distinguishes closed dates and booking statuses." data-i18n-alt="eventpro-booking-calendar-alt">
+          </a>
+          <figcaption><strong data-i18n="eventpro-booking-calendar-title">Admin booking calendar</strong><p data-i18n="eventpro-booking-calendar-alt">The calendar distinguishes closed dates and booking statuses.</p></figcaption>
+        </figure>
+        <figure class="evidence-card">
+          <a href="../../assets/images/eventpro/payment-management.webp" aria-label="Enlarge payment management" data-i18n-aria-label="eventpro-payment-management-open" data-preview="Payment management" data-i18n-data-preview="eventpro-payment-management-title" data-alt="Payment review interface with status filters and columns for proofs and actions. Record rows and amounts are hidden." data-i18n-data-alt="eventpro-payment-management-alt" data-enlarge-label="Enlarge" data-i18n-data-enlarge-label="enlarge">
+            <img src="../../assets/images/eventpro/payment-management-preview.webp" width="750" height="268" loading="lazy" decoding="async" alt="Payment review interface with status filters and columns for proofs and actions. Record rows and amounts are hidden." data-i18n-alt="eventpro-payment-management-alt">
+          </a>
+          <figcaption><strong data-i18n="eventpro-payment-management-title">Payment management</strong><p data-i18n="eventpro-payment-management-alt">Payment review interface with status filters and columns for proofs and actions. Record rows and amounts are hidden.</p></figcaption>
+        </figure>
+        <figure class="evidence-card">
+          <a href="../../assets/images/eventpro/subscription-plans.webp" aria-label="Enlarge subscription management" data-i18n-aria-label="eventpro-subscription-plans-open" data-preview="Subscription management" data-i18n-data-preview="eventpro-subscription-plans-title" data-alt="The Basic, Standard and Premium plan comparison and renewal controls." data-i18n-data-alt="eventpro-subscription-plans-alt" data-enlarge-label="Enlarge" data-i18n-data-enlarge-label="enlarge">
+            <img src="../../assets/images/eventpro/subscription-plans-preview.webp" width="750" height="396" loading="lazy" decoding="async" alt="The Basic, Standard and Premium plan comparison and renewal controls." data-i18n-alt="eventpro-subscription-plans-alt">
+          </a>
+          <figcaption><strong data-i18n="eventpro-subscription-plans-title">Subscription management</strong><p data-i18n="eventpro-subscription-plans-alt">The Basic, Standard and Premium plan comparison and renewal controls.</p></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section section-tint" id="testing" aria-labelledby="testing-title">
+      <div class="shell">
+        <header class="section-heading reveal"><div><h2 id="testing-title" data-i18n="eventpro-testing-heading">Functional testing in the capstone report</h2></div></header>
+        <p class="line-length" data-i18n="eventpro-testing-intro">The development team used multiple Customer, Vendor and Admin accounts with valid inputs, then compared observed results with expected outcomes. The report records this historical functional test run.</p>
+        <dl class="case-stats">
+          <div><dt data-i18n="eventpro-stat-cases">Test cases</dt><dd>20</dd></div>
+          <div><dt data-i18n="eventpro-stat-passed">Passed</dt><dd>20</dd></div>
+          <div><dt data-i18n="eventpro-stat-failed">Failed</dt><dd>0</dd></div>
+        </dl>
+        <details class="simple-details">
+          <summary data-i18n="eventpro-testing-open">View all 20 recorded test cases</summary>
+          <p class="meta eventpro-scroll-hint" data-i18n="eventpro-testing-scroll">Scroll sideways on small screens to see all columns.</p>
+          <section class="table-scroll eventpro-test-scroll" aria-labelledby="test-caption" tabindex="0">
+            <table class="eventpro-tests">
+              <caption id="test-caption" data-i18n="eventpro-testing-caption">Capstone functional testing results</caption>
+              <thead><tr><th scope="col">#</th><th scope="col" data-i18n="eventpro-testing-case">Test case</th><th scope="col" data-i18n="eventpro-testing-expected">Expected outcome</th><th scope="col" data-i18n="eventpro-testing-actual">Recorded outcome</th><th scope="col" data-i18n="eventpro-testing-status">Reported status</th></tr></thead>
+              <tbody>
+                <tr><td>1</td><th scope="row" data-i18n="eventpro-test-1-case">Customer registration</th><td data-i18n="eventpro-test-1-expected">Register the customer and store the account in the database.</td><td data-i18n="eventpro-test-1-actual">Customer account created.</td><td class="eventpro-pass" data-i18n="eventpro-testing-pass">Pass</td></tr>
+                <tr><td>2</td><th scope="row" data-i18n="eventpro-test-2-case">Vendor registration</th><td data-i18n="eventpro-test-2-expected">Register the vendor account with approval pending.</td><td data-i18n="eventpro-test-2-actual">Vendor account created with pending status.</td><td class="eventpro-pass" data-i18n="eventpro-testing-pass">Pass</td></tr>
+                <tr><td>3</td><th scope="row" data-i18n="eventpro-test-3-case">User login</th><td data-i18n="eventpro-test-3-expected">Allow registered users to sign in with valid credentials.</td><td data-i18n="eventpro-test-3-actual">User signed in successfully.</td><td class="eventpro-pass" data-i18n="eventpro-testing-pass">Pass</td></tr>
+                <tr><td>4</td><th scope="row" data-i18n="eventpro-test-4-case">Company profile management</th><td data-i18n="eventpro-test-4-expected">Allow Admin to update the company name, contact details and description.</td><td data-i18n="eventpro-test-4-actual">Company profile updated.</td><td class="eventpro-pass" data-i18n="eventpro-testing-pass">Pass</td></tr>
+                <tr><td>5</td><th scope="row" data-i18n="eventpro-test-5-case">Event category management</th><td data-i18n="eventpro-test-5-expected">Allow Admin to create and manage event categories.</td><td data-i18n="eventpro-test-5-actual">Event category added.</td><td class="eventpro-pass" data-i18n="eventpro-testing-pass">Pass</td></tr>
+                <tr><td>6</td><th scope="row" data-i18n="eventpro-test-6-case">Package management</th><td data-i18n="eventpro-test-6-expected">Allow Admin to create and manage event packages within categories.</td><td data-i18n="eventpro-test-6-actual">Package information stored.</td><td class="eventpro-pass" data-i18n="eventpro-testing-pass">Pass</td></tr>
+                <tr><td>7</td><th scope="row" data-i18n="eventpro-test-7-case">Company calendar management</th><td data-i18n="eventpro-test-7-expected">Allow Admin to mark dates as unavailable for bookings.</td><td data-i18n="eventpro-test-7-actual">Unavailable dates recorded.</td><td class="eventpro-pass" data-i18n="eventpro-testing-pass">Pass</td></tr>
+                <tr><td>8</td><th scope="row" data-i18n="eventpro-test-8-case">Vendor selection management</th><td data-i18n="eventpro-test-8-expected">Allow Admin to select active vendors for company services within subscription limits.</td><td data-i18n="eventpro-test-8-actual">Vendor assigned to the company.</td><td class="eventpro-pass" data-i18n="eventpro-testing-pass">Pass</td></tr>
+                <tr><td>9</td><th scope="row" data-i18n="eventpro-test-9-case">Browse event companies</th><td data-i18n="eventpro-test-9-expected">Allow customers to browse available event companies.</td><td data-i18n="eventpro-test-9-actual">Company list displayed correctly.</td><td class="eventpro-pass" data-i18n="eventpro-testing-pass">Pass</td></tr>
+                <tr><td>10</td><th scope="row" data-i18n="eventpro-test-10-case">View company details</th><td data-i18n="eventpro-test-10-expected">Allow customers to view the company profile, categories and packages.</td><td data-i18n="eventpro-test-10-actual">Company details displayed correctly.</td><td class="eventpro-pass" data-i18n="eventpro-testing-pass">Pass</td></tr>
+                <tr><td>11</td><th scope="row" data-i18n="eventpro-test-11-case">Availability checking</th><td data-i18n="eventpro-test-11-expected">Check company availability for the selected event date.</td><td data-i18n="eventpro-test-11-actual">Availability status displayed correctly.</td><td class="eventpro-pass" data-i18n="eventpro-testing-pass">Pass</td></tr>
+                <tr><td>12</td><th scope="row" data-i18n="eventpro-test-12-case">Select package and add-on services</th><td data-i18n="eventpro-test-12-expected">Allow customers to choose an event package and available vendor add-ons.</td><td data-i18n="eventpro-test-12-actual">Package and add-ons selected successfully.</td><td class="eventpro-pass" data-i18n="eventpro-testing-pass">Pass</td></tr>
+                <tr><td>13</td><th scope="row" data-i18n="eventpro-test-13-case">Submit booking</th><td data-i18n="eventpro-test-13-expected">Record the customer’s booking data in the database.</td><td data-i18n="eventpro-test-13-actual">Booking stored with Pending status.</td><td class="eventpro-pass" data-i18n="eventpro-testing-pass">Pass</td></tr>
+                <tr><td>14</td><th scope="row" data-i18n="eventpro-test-14-case">Booking approval</th><td data-i18n="eventpro-test-14-expected">Allow Admin to approve or reject a booking request.</td><td data-i18n="eventpro-test-14-actual">Booking status updated correctly.</td><td class="eventpro-pass" data-i18n="eventpro-testing-pass">Pass</td></tr>
+                <tr><td>15</td><th scope="row" data-i18n="eventpro-test-15-case">Vendor profile management</th><td data-i18n="eventpro-test-15-expected">Allow vendors to update service information, prices and profile details.</td><td data-i18n="eventpro-test-15-actual">Vendor profile updated.</td><td class="eventpro-pass" data-i18n="eventpro-testing-pass">Pass</td></tr>
+                <tr><td>16</td><th scope="row" data-i18n="eventpro-test-16-case">Vendor calendar management</th><td data-i18n="eventpro-test-16-expected">Allow vendors to manage unavailable dates in their calendar.</td><td data-i18n="eventpro-test-16-actual">Vendor calendar updated.</td><td class="eventpro-pass" data-i18n="eventpro-testing-pass">Pass</td></tr>
+                <tr><td>17</td><th scope="row" data-i18n="eventpro-test-17-case">Vendor job progress update</th><td data-i18n="eventpro-test-17-expected">Allow vendors to move job status from Confirmed through In Progress to Completed.</td><td data-i18n="eventpro-test-17-actual">Job status updated.</td><td class="eventpro-pass" data-i18n="eventpro-testing-pass">Pass</td></tr>
+                <tr><td>18</td><th scope="row" data-i18n="eventpro-test-18-case">Role-based dashboard access</th><td data-i18n="eventpro-test-18-expected">Direct users to the dashboard for their assigned role.</td><td data-i18n="eventpro-test-18-actual">The appropriate dashboard displayed.</td><td class="eventpro-pass" data-i18n="eventpro-testing-pass">Pass</td></tr>
+                <tr><td>19</td><th scope="row" data-i18n="eventpro-test-19-case">Dashboard statistics display</th><td data-i18n="eventpro-test-19-expected">Display booking information for the user’s role and subscription plan.</td><td data-i18n="eventpro-test-19-actual">Dashboard information displayed correctly.</td><td class="eventpro-pass" data-i18n="eventpro-testing-pass">Pass</td></tr>
+                <tr><td>20</td><th scope="row" data-i18n="eventpro-test-20-case">Subscription plan validation</th><td data-i18n="eventpro-test-20-expected">Apply plan limits for categories, packages, vendors and bookings.</td><td data-i18n="eventpro-test-20-actual">Plan restrictions applied correctly.</td><td class="eventpro-pass" data-i18n="eventpro-testing-pass">Pass</td></tr>
+              </tbody>
+            </table>
+          </section>
+        </details>
+      </div>
+    </section>
+
+    <section class="section shell" id="limitations" aria-labelledby="limitations-title">
+      <header class="section-heading reveal"><div><h2 id="limitations-title" data-i18n="eventpro-limitations-heading">What the prototype covered</h2></div></header>
+      <ul class="workflow-steps line-length">
+        <li data-i18n="eventpro-lim-network">The web application depends on a stable internet connection.</li>
+        <li data-i18n="eventpro-lim-payment">Payment confirmation relies on uploaded proof and Admin review. Direct FPX and credit card processing are outside the prototype’s scope.</li>
+        <li data-i18n="eventpro-lim-mobile">The prototype has limited mobile optimisation.</li>
+        <li data-i18n="eventpro-lim-alerts">Notifications are shown in the application. SMS and WhatsApp integrations are outside the prototype’s scope.</li>
+        <li data-i18n="eventpro-lim-ai">The prototype has no AI-based recommendations for packages or vendors.</li>
+      </ul>
+      <p class="note" data-i18n="eventpro-lim-verification">The available evidence covers the academic prototype and its functional tests. Current use and hosting, company data isolation and handling of simultaneous bookings remain unverified.</p>
+    </section>
+  </main>
+
+  <footer class="shell site-footer">
+    <a href="../../#event-project" data-i18n="eventpro-back-project">Back to the EventPro project</a>
+    <a href="#overview" data-i18n="back-to-top">Back to top</a>
+  </footer>
+  <span id="language-status" class="language-status" lang="ms-MY" role="status"></span>
+
+  <dialog class="preview-dialog" id="preview" aria-labelledby="preview-title">
+    <div class="preview-heading"><h2 id="preview-title" data-i18n="evidence-preview">Evidence preview</h2><form method="dialog"><button type="submit" class="icon-button" aria-label="Close preview" autofocus data-i18n-aria-label="close-preview"><svg aria-hidden="true"><use href="../../assets/icons/symbols.svg#close"></use></svg></button></form></div>
+    <div class="preview-content"></div>
+    <div class="preview-footer"><a class="text-link preview-original" data-i18n="open-original-in-a-new-tab">Open original in a new tab</a></div>
+  </dialog>
+</body>
+</html>

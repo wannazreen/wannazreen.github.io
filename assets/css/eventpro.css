@@ -1,0 +1,50 @@
+.eventpro-subtitle {
+  margin-top: .55rem;
+  color: var(--hero-ink);
+  font-size: clamp(1.22rem, 2.8vw, 2rem);
+  font-weight: 710;
+  line-height: 1.24;
+  text-wrap: balance;
+}
+.eventpro-context { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); }
+.eventpro-copy p + p { margin-top: .7rem; }
+.eventpro-exhibition { width: min(100%, 29rem); justify-self: end; }
+.eventpro-flow figcaption { margin-bottom: .66rem; font-weight: 720; }
+.eventpro-handoff { gap: 1.35rem; list-style: decimal; }
+.eventpro-handoff li::marker { content: ""; }
+.eventpro-handoff li { position: relative; }
+.eventpro-handoff li + li::before {
+  position: absolute;
+  inset: 50% auto auto -1.02rem;
+  width: .47rem;
+  height: .47rem;
+  border: solid var(--accent);
+  border-width: 2px 2px 0 0;
+  rotate: 45deg;
+  content: "";
+}
+.eventpro-modules { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .95rem 1.25rem; }
+.eventpro-modules dt { font-weight: 700; }
+.eventpro-modules dd { margin-top: .2rem; color: var(--muted); }
+.eventpro-plans { max-width: 50rem; margin-top: .9rem; }
+.eventpro-plan-note { margin-top: .7rem; }
+.eventpro-plans :is(th, td) { text-align: start; }
+.eventpro-plans tbody tr:last-child { background: transparent; }
+.eventpro-captures .evidence-card { height: 100%; }
+.eventpro-captures .evidence-card img { aspect-ratio: 16 / 10; object-fit: contain; object-position: center; }
+.eventpro-test-scroll { max-height: 31rem; max-height: min(31rem, 67dvh); border: 1px solid var(--line); border-radius: .45rem; }
+.eventpro-tests { min-width: 45rem; border-collapse: separate; border-spacing: 0; }
+.eventpro-tests caption { padding: .55rem .65rem; font-size: .88rem; }
+.eventpro-tests :is(th, td) { padding: .5rem .65rem; text-align: start; vertical-align: top; }
+.eventpro-tests thead th { position: sticky; top: 0; z-index: 1; background: var(--surface); }
+.eventpro-tests tbody tr:last-child { background: transparent; }
+.eventpro-pass { color: var(--accent); font-weight: 710; }
+.eventpro-scroll-hint { display: none; }
+
+@media (max-width: 760px) {
+  .eventpro-context, .eventpro-modules, .eventpro-handoff { grid-template-columns: minmax(0, 1fr); }
+  .eventpro-exhibition { justify-self: start; }
+  .eventpro-handoff li + li::before { inset: -.99rem auto auto .8rem; rotate: 135deg; }
+  .eventpro-scroll-hint { display: block; }
+  .eventpro-plans :is(th, td) { padding-inline: .36rem; font-size: .82rem; }
+}
