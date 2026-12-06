@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="intruder-page-title">Smart Intruder Detector Case Study | Wan Muhammad Nazreen</title>
+  <meta name="description" content="An ESP32 group project with PIR motion sensing, ultrasonic ranging, local warnings and Blynk monitoring. Explore the 25 cm detection rule." data-i18n-content="intruder-description">
+  <meta name="theme-color" content="#102b2b">
+  <link rel="canonical" href="https://wannazreen.github.io/projects/smart-intruder-detector/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Smart Intruder Detector Case Study | Wan Muhammad Nazreen" data-i18n-content="intruder-page-title">
+  <meta property="og:description" content="An ESP32 group project with PIR motion sensing, ultrasonic ranging, local warnings and Blynk monitoring. Explore the 25 cm detection rule." data-i18n-content="intruder-description">
+  <meta property="og:url" content="https://wannazreen.github.io/projects/smart-intruder-detector/">
+  <meta property="og:image" content="https://wannazreen.github.io/assets/images/photography/iot-prototype.webp">
+  <meta property="og:image:width" content="1720">
+  <meta property="og:image:height" content="814">
+  <meta property="og:image:alt" content="Model hut with mounted sensors, an LCD and a phone displaying distance, motion and LED state." data-i18n-content="intruder-proto-alt">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+  <script src="../../assets/js/theme.js"></script>
+  <link rel="stylesheet" href="../../assets/css/site.css?v=9.5">
+  <link rel="stylesheet" href="../../assets/css/case-study.css?v=9.3">
+  <link rel="stylesheet" href="../../assets/css/smart-intruder.css">
+  <script src="../../assets/js/i18n.js?v=9.8" defer></script>
+  <script src="../../assets/js/site.js?v=9.5" defer></script>
+  <script src="../../assets/js/ambient.js?v=9.1" defer></script>
+  <script src="../../assets/js/smart-intruder.js" defer></script>
+</head>
+<body class="case-page intruder-page">
+  <div class="ambient" aria-hidden="true"><div class="ambient-spotlight"></div></div>
+  <a class="skip-link" href="#main" data-i18n="skip-to-content">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="../../"><span class="brand-mark" aria-hidden="true">WN<span>.</span></span> Wan Nazreen</a>
+      <nav class="main-nav" id="navigation" aria-label="Main navigation" data-i18n-aria-label="main-navigation">
+        <a href="../../#projects" data-i18n="projects">Projects</a>
+        <a href="../../#credentials" data-i18n="credentials">Credentials</a>
+        <a href="../../#contact" data-i18n="contact">Contact</a>
+      </nav>
+      <div class="header-controls">
+        <button type="button" class="icon-button language-toggle" aria-label="EN, switch to Bahasa Melayu" data-i18n-aria-label="switch-language" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><ellipse cx="12" cy="12" rx="4" ry="9"></ellipse><path d="M3 12h18"></path></svg>
+          <span data-i18n="language-code">EN</span>
+        </button>
+        <button type="button" class="icon-button theme-toggle" aria-label="Switch to dark theme" hidden data-i18n-aria-label="theme-dark">
+          <svg class="moon" aria-hidden="true"><use href="../../assets/icons/symbols.svg#moon"></use></svg>
+          <svg class="sun" aria-hidden="true"><use href="../../assets/icons/symbols.svg#sun"></use></svg>
+        </button>
+        <button type="button" class="icon-button menu-toggle" aria-expanded="false" aria-controls="navigation" aria-label="Open navigation" hidden data-i18n-aria-label="menu-open">
+          <svg aria-hidden="true"><use href="../../assets/icons/symbols.svg#menu"></use></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="case-hero hero" id="overview" aria-labelledby="intruder-title">
+      <div class="shell case-hero-inner">
+        <a class="breadcrumb" href="../../#projects" data-i18n="academic-projects">Academic projects</a>
+        <div class="case-hero-grid intruder-hero-grid">
+          <div>
+            <p class="eyebrow" data-i18n="intruder-group">IoT group project · Group 13</p>
+            <h1 id="intruder-title">
+              <span class="intruder-project-name" lang="en">Smart Intruder Detector</span>
+              <span class="intruder-subtitle" data-i18n="intruder-subtitle">IoT intrusion detection prototype</span>
+            </h1>
+            <p class="hero-intro" data-i18n="intruder-intro">Our group built a low-cost educational monitoring prototype using an ESP32, a PIR sensor and an ultrasonic sensor. It detects motion or a nearby object, activates local warnings and sends sensor readings to Blynk over Wi-Fi.</p>
+            <p class="intruder-intro-note" data-i18n="intruder-intro-boundary">The prototype responds to sensor readings. It cannot determine whether the source is a person, an animal or an actual intruder.</p>
+            <ul class="tags" aria-label="Technology stack" data-i18n-aria-label="technology-stack"><li>ESP32</li><li>Arduino IDE</li><li>Blynk</li></ul>
+          </div>
+          <figure class="evidence-card intruder-hero-photo">
+          <a href="../../assets/images/photography/iot-prototype.webp" data-preview="Assembled prototype with mobile monitoring" data-i18n-data-preview="intruder-prototype" data-alt="Model hut with mounted sensors, an LCD and a phone displaying distance, motion and LED state." data-i18n-data-alt="intruder-proto-alt" data-enlarge-label="Enlarge" data-i18n-data-enlarge-label="enlarge">
+            <img src="../../assets/images/photography/iot-prototype-thumb.webp" width="900" height="426" fetchpriority="high" decoding="async" alt="Model hut with mounted sensors, an LCD and a phone displaying distance, motion and LED state." data-i18n-alt="intruder-proto-alt">
+          </a>
+          <figcaption><strong data-i18n="intruder-prototype">Assembled prototype with mobile monitoring</strong></figcaption>
+        </figure>
+        </div>
+        <nav class="case-nav intruder-nav" aria-label="Case study contents" data-i18n-aria-label="case-study-contents">
+          <a href="#hardware" data-i18n="intruder-nav-hardware">Hardware</a>
+          <a href="#simulation" data-i18n="intruder-nav-simulation">Simulation</a>
+          <a href="#firmware" data-i18n="intruder-nav-firmware">Firmware</a>
+          <a href="#evidence" data-i18n="intruder-nav-evidence">Project evidence</a>
+          <a href="#testing" data-i18n="intruder-nav-testing">Testing and limits</a>
+        </nav>
+      </div>
+    </section>
+
+    <section class="section shell" id="hardware" aria-labelledby="hardware-title">
+
+      <header class="section-heading reveal"><h2 id="hardware-title" data-i18n="intruder-hardware-title">From sensors to warnings</h2></header>
+      <p class="line-length" data-i18n="intruder-hardware-context">The USB-powered prototype uses a breadboard and jumper wires to connect the sensors and local outputs to the ESP32. The controller sends selected readings to the Blynk mobile dashboard over Wi-Fi.</p>
+      <figure class="intruder-architecture">
+        <figcaption data-i18n="intruder-flow-caption">Signal flow through the prototype</figcaption>
+        <div class="intruder-flow">
+          <div class="intruder-node">
+            <h3 data-i18n="intruder-sensors">Sensor inputs</h3>
+            <ul><li data-i18n="intruder-pir-detail">PIR sensor detects motion</li><li data-i18n="intruder-sonar-detail">HC-SR04 measures object distance</li></ul>
+          </div>
+          <span class="intruder-arrow" aria-hidden="true">→</span>
+          <div class="intruder-node intruder-core"><h3 data-i18n="intruder-processor">ESP32 processing</h3><p data-i18n="intruder-processor-detail">Evaluates the distance threshold and PIR state</p></div>
+          <span class="intruder-arrow" aria-hidden="true">→</span>
+          <div class="intruder-branches">
+            <div class="intruder-node"><h3 data-i18n="intruder-outputs">Local warning outputs</h3><p data-i18n="intruder-outputs-detail">LED, 2 kHz buzzer and 16×2 I2C LCD</p></div>
+            <div class="intruder-node"><h3 data-i18n="intruder-remote">Remote monitoring</h3><p data-i18n="intruder-remote-detail">Wi-Fi carries distance, motion and LED readings to Blynk</p></div>
+          </div>
+        </div>
+        <p class="meta" data-i18n="intruder-flow-note">The diagram shows how information moves through the prototype. Use the firmware table below for the documented GPIO definitions.</p>
+      </figure>
+      <h3 class="flow-title" data-i18n="intruder-contribution-title">My contribution</h3>
+      <p class="line-length" data-i18n="intruder-contribution">I contributed to the group prototype, which combines motion detection, distance measurement, local alerts and mobile monitoring. The implementation described here is the work of Group 13.</p>
+
+    </section>
+
+    <section class="section section-tint" id="simulation" aria-labelledby="simulation-title">
+      <div class="shell">
+      <header class="section-heading reveal"><h2 id="simulation-title" data-i18n="intruder-simulation-title">Try the detection rule</h2></header>
+      <p class="line-length" data-i18n="intruder-simulation-intro">This simplified educational demonstration evaluates one valid distance reading at a time. A live device, network connection and firmware timing are outside its scope.</p>
+      <p class="note" data-i18n="intruder-simulation-rule">The ESP32 triggers a warning when the distance is 1–25 cm inclusive or the PIR sensor detects motion.</p>
+      <p class="line-length meta" data-i18n="intruder-simulation-scope">A simulated “Safe” or “No warning” result applies only to the readings shown. Assessing the security of an actual property is outside the scope of the simulation.</p>
+      <div class="intruder-simulator" id="intruder-simulator" hidden>
+        <fieldset class="intruder-inputs">
+          <legend data-i18n="intruder-simulation-inputs">Sensor inputs</legend>
+          <div class="intruder-distance-header"><label for="object-distance" data-i18n="intruder-distance">Object distance</label><span id="distance-value">40 cm</span></div>
+          <p id="distance-help" class="meta" data-i18n="intruder-distance-help">Adjust a valid reading from 1 to 60 cm.</p>
+          <input type="range" id="object-distance" min="1" max="60" step="1" value="40" aria-describedby="distance-help">
+          <div class="intruder-distance-legend">
+            <div class="intruder-zone" aria-hidden="true"><span class="intruder-position"></span></div>
+            <div class="intruder-scale"><span>1 cm</span><span data-i18n="intruder-threshold">25 cm threshold</span><span>60 cm</span></div>
+          </div>
+          <div class="intruder-motion"><input type="checkbox" id="pir-motion"><label for="pir-motion" data-i18n="intruder-motion">PIR detects motion</label></div>
+        </fieldset>
+        <div class="intruder-readouts">
+          <h3 data-i18n="intruder-results-title">Simulated ESP32 outputs</h3>
+          <p class="intruder-status" id="intruder-status" role="status">No warning · No motion and distance above 25 cm</p>
+          <dl class="intruder-indicators">
+            <div><dt data-i18n="intruder-led">LED</dt><dd id="intruder-led">Off</dd></div>
+            <div><dt data-i18n="intruder-buzzer">Buzzer</dt><dd id="intruder-buzzer">Off</dd></div>
+            <div><dt data-i18n="intruder-lcd">LCD status</dt><dd id="intruder-lcd">Safe</dd></div>
+          </dl>
+          <p class="meta" data-i18n="intruder-muted">Buzzer state is shown visually.</p>
+        </div>
+      </div>
+      </div>
+    </section>
+
+    <section class="section shell" id="firmware" aria-labelledby="firmware-title">
+
+      <header class="section-heading reveal"><h2 id="firmware-title" data-i18n="intruder-firmware-title">What the firmware does</h2></header>
+      <div class="intruder-firmware">
+        <div>
+          <p data-i18n="intruder-firmware-range">The ESP32 sends a 10 μs trigger pulse to the HC-SR04, times the echo with a 30 ms timeout and converts the round trip to distance. A reading at or below 0 cm, or above 300 cm, is returned as zero.</p>
+          <p data-i18n="intruder-firmware-alert">When either sensor meets the trigger rule, the ESP32 turns on the LED and sounds the passive buzzer at 2 kHz. The firmware writes “Warning:INTRUDER!” and “Motion or Close” to the LCD. The first string has 17 characters, and the LCD has 16 columns. The report leaves open whether all characters appeared on one physical row. The safe message is “Status: Safe” and “No Intruder”.</p>
+          <p data-i18n="intruder-firmware-pir">The setup waits 30 seconds for PIR calibration. Once the inputs are clear, the 1,500 ms motion-end timer governs the end log and safe LCD message. The LED and buzzer are switched off by the clearing condition before that timer has to elapse.</p>
+          <p data-i18n="intruder-firmware-telemetry">Blynk receives ultrasonic distance on V0, PIR motion as YES or NO on V1, and LED state as ON or OFF on V2. The loop reads and sends the LED state before it updates the current warning, so V2 can show the preceding state for one iteration.</p>
+        </div>
+        <div>
+          <section class="table-scroll intruder-table" tabindex="0" aria-labelledby="gpio-caption">
+        <table>
+          <caption id="gpio-caption" data-i18n="intruder-wiring">GPIO assignments in the firmware appendix</caption>
+          <thead><tr><th scope="col" data-i18n="intruder-component">Component</th><th scope="col" data-i18n="intruder-connection">Firmware definition</th></tr></thead>
+          <tbody>
+            <tr><th scope="row" data-i18n="intruder-pir">PIR motion sensor</th><td>GPIO27</td></tr>
+            <tr><th scope="row">HC-SR04</th><td>TRIG GPIO5 · ECHO GPIO18</td></tr>
+            <tr><th scope="row" data-i18n="intruder-led">LED</th><td>GPIO15</td></tr>
+            <tr><th scope="row" data-i18n="intruder-buzzer">Buzzer</th><td>GPIO32</td></tr>
+            <tr><th scope="row" data-i18n="intruder-lcd-hardware">16×2 I2C LCD</th><td data-i18n="intruder-lcd-bus">I2C address 0x27 · default bus</td></tr>
+          </tbody>
+        </table>
+      </section>
+          <p class="meta" data-i18n="intruder-pin-note">The report’s wiring description gives LED and buzzer pin labels that conflict with the firmware definitions. The table uses GPIO15 and GPIO32 from the code. The LCD uses the I2C library at address 0x27. SDA GPIO21 and SCL GPIO22 are the pins listed in the report. The firmware leaves the bus pins at the board defaults, and the physical connections remain independently unverified.</p>
+        </div>
+      </div>
+
+    </section>
+
+    <section class="section shell" id="evidence" aria-labelledby="evidence-title">
+
+      <header class="section-heading reveal"><h2 id="evidence-title" data-i18n="intruder-evidence-title">Prototype and dashboard evidence</h2></header>
+      <div class="intruder-evidence">
+        <figure class="evidence-card">
+          <a href="../../assets/images/photography/iot-presentation.webp" data-preview="Group prototype presentation" data-i18n-data-preview="intruder-team" data-alt="The group stands beside its assembled prototype during the presentation." data-i18n-data-alt="intruder-team-alt" data-enlarge-label="Enlarge" data-i18n-data-enlarge-label="enlarge">
+            <img src="../../assets/images/photography/iot-presentation-thumb.webp" width="900" height="506" loading="lazy" decoding="async" alt="The group stands beside its assembled prototype during the presentation." data-i18n-alt="intruder-team-alt">
+          </a>
+          <figcaption><strong data-i18n="intruder-team">Group prototype presentation</strong></figcaption>
+        </figure>
+        <figure class="evidence-card">
+          <a href="../../assets/images/smart-intruder/labelled-hardware.webp" data-preview="Labelled hardware from the report" data-i18n-data-preview="intruder-labelled" data-alt="Breadboard prototype with labels A to J pointing to the LED, resistor, sensors, boards, jumper wires, USB cable and buzzer." data-i18n-data-alt="intruder-labelled-alt" data-enlarge-label="Enlarge" data-i18n-data-enlarge-label="enlarge">
+            <img src="../../assets/images/smart-intruder/labelled-hardware.webp" width="794" height="1123" loading="lazy" decoding="async" alt="Breadboard prototype with labels A to J pointing to the LED, resistor, sensors, boards, jumper wires, USB cable and buzzer." data-i18n-alt="intruder-labelled-alt">
+          </a>
+          <figcaption><strong data-i18n="intruder-labelled">Labelled hardware from the report</strong><p class="meta" data-i18n="intruder-hardware-key">A LED · B resistor · C HC-SR04 · D breadboard · E I2C LCD · F ESP32 · G jumper wires · H PIR · I USB power · J passive buzzer</p></figcaption>
+        </figure>
+        <figure class="evidence-card">
+          <a href="../../assets/images/smart-intruder/blynk-dashboard.webp" data-preview="Blynk telemetry shown in the report" data-i18n-data-preview="intruder-dashboard" data-alt="Cropped Blynk dashboard showing 30 cm, no motion and the LED off." data-i18n-data-alt="intruder-dashboard-alt" data-enlarge-label="Enlarge" data-i18n-data-enlarge-label="enlarge">
+            <img src="../../assets/images/smart-intruder/blynk-dashboard.webp" width="381" height="501" loading="lazy" decoding="async" alt="Cropped Blynk dashboard showing 30 cm, no motion and the LED off." data-i18n-alt="intruder-dashboard-alt">
+          </a>
+          <figcaption><strong data-i18n="intruder-dashboard">Blynk telemetry shown in the report</strong><p class="meta" data-i18n="intruder-naming">The prototype photo shows the dashboard under the original “Smart Crop Detection System” template name, which the firmware also uses. The dashboard crop shows the three monitoring readings.</p></figcaption>
+        </figure>
+      </div>
+
+    </section>
+
+    <section class="section section-tint" id="testing" aria-labelledby="testing-title">
+      <div class="shell">
+      <header class="section-heading reveal"><h2 id="testing-title" data-i18n="intruder-testing-title">Historical tests and limits</h2></header>
+      <p class="line-length" data-i18n="intruder-testing-note">The report marked all three sample cases as passed. The table separates the reported physical test outcomes from what can be established from the firmware and available evidence. Testing for this case study covered only the browser simulation.</p>
+      <section class="table-scroll intruder-table" tabindex="0" aria-labelledby="historical-caption">
+        <table>
+          <caption id="historical-caption" data-i18n="intruder-historical-caption">Sample cases recorded by the group</caption>
+          <thead><tr><th scope="col" data-i18n="intruder-test-scenario">Scenario</th><th scope="col" data-i18n="intruder-test-expected">Expected in the report</th><th scope="col" data-i18n="intruder-test-reported">Reported result</th><th scope="col" data-i18n="intruder-test-verified">Evidence assessment</th></tr></thead>
+          <tbody>
+            <tr><th scope="row" data-i18n="intruder-test-sensor">Sensor-triggered warning</th><td data-i18n="intruder-test-sensor-expected">PIR or ultrasonic trigger activates the LED, buzzer and mobile alert.</td><td data-i18n="intruder-passed">Pass</td><td data-i18n="intruder-test-sensor-evidence">The code supports local outputs and Blynk telemetry. Delivery of push notifications to the phone remains unverified.</td></tr>
+            <tr><th scope="row" data-i18n="intruder-test-wifi">Wi-Fi disconnection</th><td data-i18n="intruder-test-wifi-expected">The app shows offline status while local alerts stay active.</td><td data-i18n="intruder-passed">Pass</td><td data-i18n="intruder-test-wifi-evidence">The report records a pass. Startup without Wi-Fi and reliable operation after disconnect require hardware verification.</td></tr>
+            <tr><th scope="row" data-i18n="intruder-test-manual">Manual buzzer control</th><td data-i18n="intruder-test-manual-expected">The buzzer sounds when the user presses a remote control button.</td><td data-i18n="intruder-passed">Pass</td><td data-i18n="intruder-test-manual-evidence">The firmware has no Blynk input handler for manual buzzer control. Further evidence is required.</td></tr>
+          </tbody>
+        </table>
+      </section>
+      <h3 class="flow-title" data-i18n="intruder-limits-title">Engineering limitations</h3>
+      <ul class="workflow-steps line-length"><li data-i18n="intruder-limit-distance">An invalid echo becomes zero. The clearing branch requires both no PIR signal and a distance above 25 cm. An invalid reading can therefore leave an active warning in place.</li><li data-i18n="intruder-limit-network">The sketch calls Blynk.begin during setup, before the main loop. Establishing the connection can delay startup when Wi-Fi is unavailable. Reliable offline operation remains unverified.</li><li data-i18n="intruder-limit-classify">This educational prototype responds to motion and proximity. Identification, person-versus-animal classification and commercial security certification are outside its scope. The report provides no measured detection accuracy, response latency or false-alarm rate.</li></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="shell site-footer">
+    <a href="../../#intruder-project" data-i18n="intruder-back">Back to the Smart Intruder Detector project</a>
+    <a href="#overview" data-i18n="back-to-top">Back to top</a>
+  </footer>
+  <span id="language-status" class="language-status" lang="ms-MY" role="status"></span>
+
+  <dialog class="preview-dialog" id="preview" aria-labelledby="preview-title">
+    <div class="preview-heading"><h2 id="preview-title" data-i18n="evidence-preview">Evidence preview</h2><form method="dialog"><button type="submit" class="icon-button" aria-label="Close preview" autofocus data-i18n-aria-label="close-preview"><svg aria-hidden="true"><use href="../../assets/icons/symbols.svg#close"></use></svg></button></form></div>
+    <div class="preview-content"></div>
+    <div class="preview-footer"><a class="text-link preview-original" data-i18n="open-original-in-a-new-tab">Open original in a new tab</a></div>
+  </dialog>
+</body>
+</html>
