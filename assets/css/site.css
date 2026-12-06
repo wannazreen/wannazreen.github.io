@@ -606,6 +606,7 @@ html[lang="ms-MY"] .language-toggle svg { transform: rotate(-15deg); }
 .photo-action { color: var(--accent); font-size: .9rem; font-weight: 700; }
 .photo-link:is(:hover, :focus-visible) .photo-action { text-decoration: underline; }
 .photo-evidence figcaption { margin-top: .2rem; color: var(--muted); font-size: .85rem; }
+.credential-photo { width: 100%; max-width: 38rem; margin: .85rem 0 0; }
 .photo-alternates { display: grid; gap: .35rem; margin-top: .45rem; }
 .has-photo-preview .photo-alternates { display: none; }
 
